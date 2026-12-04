@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>后台管理 - 哔哩哔哩仿站</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/stu_main.css">
+</head>
+<body>
+<main class="stu-wrap">
+  <div class="stu-admin-layout">
+    <aside class="stu-admin-side">
+      <div class="stu-admin-nav" id="stuAdminNav">
+        <button class="active" data-view="dashboard"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-chart"></use></svg> 仪表盘</button>
+        <button data-view="video"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-play"></use></svg> 视频</button>
+        <button data-view="category"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-fire"></use></svg> 分区</button>
+        <button data-view="user"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-user"></use></svg> 用户</button>
+      </div>
+    </aside>
+    <section class="stu-admin-main" id="stuAdminMain">
+      <div id="stuAdminContent"></div>
+    </section>
+  </div>
+</main>
+<div class="stu-modal-mask" id="stuModalMask" style="display:none">
+  <div class="stu-modal">
+    <h3 id="stuModalTitle">编辑</h3>
+    <div id="stuModalFields"></div>
+    <div class="stu-modal-actions">
+      <button class="stu-btn stu-btn-ghost" id="stuModalCancel">取消</button>
+      <button class="stu-btn" id="stuModalSave">保存</button>
+    </div>
+  </div>
+</div>
+<footer class="stu-footer"><p>《高级网页设计I》三级项目 · 后台管理</p></footer>
+<script src="/js/stu_common.js"></script>
+<script src="/js/stu_admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>视频详情 - 哔哩哔哩仿站</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/stu_main.css">
+</head>
+<body>
+<main class="stu-wrap">
+  <div class="stu-detail-layout">
+    <div>
+      <div class="stu-player" id="stuPlayer">
+        <div class="stu-play-circle"><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg></div>
+        <div class="stu-player-caption" id="stuPlayerCaption"></div>
+      </div>
+      <h1 class="stu-detail-title" id="stuDetailTitle"></h1>
+      <div class="stu-detail-meta" id="stuDetailMeta"></div>
+      <div class="stu-detail-desc">
+        <p id="stuDetailDesc"></p>
+        <div class="stu-tags" id="stuDetailTags"></div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="stu-btn" id="stuLikeBtn"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-heart"></use></svg> 点赞 <span id="stuLikeCount">0</span></button>
+          <button class="stu-btn stu-btn-ghost" id="stuFavBtn"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-star"></use></svg> 收藏</button>
+        </div>
+      </div>
+      <div class="stu-card" style="margin-top:12px;padding:12px">
+        <h2 style="font-size:15px;margin:0 0 8px">评论 <span id="stuCommentCount" style="color:var(--stu-sub);font-size:12px"></span></h2>
+        <div class="stu-comment-form">
+          <textarea id="stuCommentInput" rows="1" placeholder="发一条友善的评论吧～"></textarea>
+          <button class="stu-btn" id="stuCommentBtn">发送</button>
+        </div>
+        <div id="stuCommentList"></div>
+      </div>
+      <div class="stu-section-title"><h2 style="font-size:15px">相关推荐</h2></div>
+      <div class="stu-side-list" id="stuRelated"></div>
+    </div>
+  </div>
+</main>
+<footer class="stu-footer"><p>《高级网页设计I》三级项目 · 哔哩哔哩（手机端）模仿与制作</p></footer>
+<script src="/js/stu_common.js"></script>
+<script src="/js/stu_detail.js"></script>
+</body>
+</html>

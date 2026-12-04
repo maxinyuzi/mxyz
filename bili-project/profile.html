@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>个人中心 - 哔哩哔哩仿站</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/stu_main.css">
+</head>
+<body>
+<main class="stu-wrap">
+  <section class="stu-card stu-profile-head">
+    <img id="stuProfileAvatar" src="/assets/avatar.svg" alt="头像">
+    <div style="flex:1;min-width:0"><h1 id="stuProfileName">个人中心</h1><div id="stuProfileRole" style="color:var(--stu-sub);font-size:12px"></div>
+      <div class="stu-stat-row"><div><b id="stuFavCount">0</b>收藏视频</div><div><b>7</b>关注分区</div><div><b>12</b>观看历史</div></div>
+    </div>
+    <button class="stu-btn stu-btn-ghost" id="stuLogoutBtn" style="font-size:11px;padding:6px 9px">退出</button>
+  </section>
+  <div class="stu-section-title"><h2>我的收藏</h2></div>
+  <div class="stu-grid" id="stuFavGrid"></div>
+</main>
+<footer class="stu-footer"><p>《高级网页设计I》三级项目 · 哔哩哔哩（手机端）模仿与制作</p></footer>
+<script src="/js/stu_common.js"></script>
+<script src="/js/stu_profile.js"></script>
+</body>
+</html>

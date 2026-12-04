@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fb7299">
+  <title>哔哩哔哩 (゜-゜)つロ 干杯~</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/stu_main.css">
+</head>
+<body>
+<main class="stu-wrap">
+  <section class="stu-banner" id="stuBanner">
+    <div class="stu-banner-slide active" style="background-image:url('/assets/banner.svg')"></div>
+    <div class="stu-banner-slide" style="background:linear-gradient(120deg,#ff9a9e,#fecfef)"></div>
+    <div class="stu-banner-slide" style="background:linear-gradient(120deg,#43e97b,#38f9d7)"></div>
+    <div class="stu-banner-text" id="stuBannerText">
+      <h1>你感兴趣的视频都在这里</h1>
+      <p>从前端教程到二次元日常，发现属于你的那一屏精彩。</p>
+      <a class="stu-btn" href="/list.html">立即探索 →</a>
+    </div>
+    <div class="stu-banner-dots" id="stuBannerDots"></div>
+  </section>
+
+  <div class="stu-cats" id="stuCats"></div>
+
+  <div class="stu-section-title">
+    <h2>推荐视频</h2>
+    <div class="stu-tabs" id="stuHomeTabs" style="margin:0">
+      <button class="stu-tab active" data-sort="hot">热门</button>
+      <button class="stu-tab" data-sort="new">最新</button>
+    </div>
+  </div>
+  <div class="stu-grid" id="stuVideoGrid"></div>
+
+  <div class="stu-section-title"><h2>AI 智能推荐</h2><span class="more">大模型生成</span></div>
+  <section class="stu-llm-box">
+    <div class="stu-admin-toolbar">
+      <input id="stuLlmKeyword" placeholder="输入感兴趣的内容，如：JavaScript" value="前端">
+      <button class="stu-btn" id="stuLlmBtn">生成推荐</button>
+    </div>
+    <div id="stuLlmResult" class="stu-llm-reason">点击按钮，调用大模型为你生成推荐理由。</div>
+  </section>
+</main>
+<footer class="stu-footer">
+  <p>《高级网页设计I》三级项目 · 哔哩哔哩（手机端）模仿与制作</p>
+  <p><a href="/about.html">关于本站</a> · <a href="/admin.html">后台管理</a></p>
+</footer>
+<script src="/js/stu_common.js"></script>
+<script src="/js/stu_home.js"></script>
+</body>
+</html>
