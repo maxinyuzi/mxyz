@@ -4,7 +4,7 @@
   --stu-blue: #00aeec;
   --stu-text: #18191c;
   --stu-sub: #9499a0;
-  --stu-bg: #f6f7f8;
+  --stu-bg: #fff;
   --stu-card: #fff;
   --stu-line: #e7e9eb;
   --stu-shadow: 0 2px 10px rgba(0, 0, 0, .05);
@@ -58,16 +58,23 @@ button { cursor: pointer; }
   padding: 0 12px; border-bottom: 1px solid #f1f2f3;
 }
 .stu-appbar-back { flex: 0 0 28px; height: 34px; display: flex; align-items: center; justify-content: flex-start; font-size: 26px; color: #61666d; line-height: 1; }
+.stu-appbar--home .stu-appbar-logo { color: var(--stu-pink); }
+.stu-appbar--home .stu-appbar-logo .icon { width: 26px; height: 26px; }
+.stu-appbar--home { border-bottom: 0; }
 .stu-appbar-logo { display: flex; align-items: center; gap: 5px; color: var(--stu-pink); font-weight: 800; font-size: 17px; flex: 0 0 auto; letter-spacing: -.5px; }
 .stu-logo-mark { width: 20px; height: 20px; border: 2.5px solid var(--stu-pink); border-radius: 6px; position: relative; display: inline-block; }
 .stu-logo-mark::before, .stu-logo-mark::after { content: ""; position: absolute; top: 4px; width: 3px; height: 7px; background: var(--stu-pink); }
 .stu-logo-mark::before { left: 3px; } .stu-logo-mark::after { right: 3px; }
 .stu-appbar-title { font-size: 16px; font-weight: 600; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stu-appbar .stu-search { flex: 1; background: #f1f2f3; border-radius: 18px; height: 32px; display: flex; align-items: center; padding: 0 10px; min-width: 0; }
+.stu-appbar .stu-search { flex: 1; background: #f1f2f3; border-radius: 18px; height: 33px; display: flex; align-items: center; gap: 6px; padding: 0 12px; min-width: 0; }
+.stu-appbar .stu-search .icon { width: 16px; height: 16px; color: #9499a0; flex: 0 0 auto; }
 .stu-appbar .stu-search input { flex: 1; border: 0; outline: none; background: transparent; min-width: 0; font-size: 13px; }
 .stu-appbar .stu-search button { border: 0; background: transparent; color: #9499a0; padding: 0 0 0 4px; display: flex; }
 .stu-appbar .stu-search .icon { width: 17px; height: 17px; }
 .stu-appbar-icon { flex: 0 0 30px; height: 34px; display: flex; align-items: center; justify-content: center; color: #61666d; font-size: 20px; }
+.stu-appbar-icon .icon { width: 22px; height: 22px; }
+.stu-appbar-icon.stu-msg { position: relative; }
+.stu-appbar-icon.stu-msg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--stu-pink); border: 1.5px solid #fff; }
 .stu-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--stu-line); }
 
 /* 旧 PC 顶栏在手机端隐藏 */
@@ -81,54 +88,67 @@ button { cursor: pointer; }
   background: #fff; border-top: 1px solid var(--stu-line); z-index: 298;
   display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
 }
-.stu-tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #9499a0; font-size: 10px; height: 100%; }
+.stu-tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #9499a0; font-size: 10px; height: 100%; position: relative; }
 .stu-tabbar a.active { color: var(--stu-pink); }
+.stu-tabbar a[data-tab="message"]::after { content: ""; position: absolute; top: 8px; left: calc(50% + 6px); width: 7px; height: 7px; border-radius: 50%; background: var(--stu-pink); }
 .stu-tabbar .icon { width: 22px; height: 22px; }
+.stu-tabbar .stu-tabbar-plus { padding-top: 2px; }
 .stu-tabbar .stu-tabbar-plus .stu-plus-circle {
-  width: 42px; height: 28px; border-radius: 9px; background: var(--stu-pink); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 300; line-height: 1;
+  width: 46px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, #ff85ad, var(--stu-pink)); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 300; line-height: 1;
   box-shadow: 0 3px 10px rgba(251, 114, 153, .4);
 }
 
 /* ---------- 页面容器 ---------- */
 .stu-wrap { padding: 10px 10px 20px; }
+.stu-home { padding: 0 0 20px; }
+/* 首页排序小 tab（文字型，贴近真 App 极简风） */
+.stu-sort { display: flex; gap: 14px; }
+.stu-sort .stu-tab { background: transparent; box-shadow: none; padding: 0; border-radius: 0; color: #9499a0; font-size: 13px; }
+.stu-sort .stu-tab.active { background: transparent; color: var(--stu-pink); font-weight: 700; }
 .stu-section-title { display: flex; align-items: center; justify-content: space-between; margin: 16px 2px 10px; }
 .stu-section-title h2 { font-size: 16px; margin: 0; font-weight: 700; }
 .stu-section-title h2::before { content: ""; display: inline-block; width: 4px; height: 15px; border-radius: 2px; background: var(--stu-pink); margin-right: 7px; vertical-align: -2px; }
 .stu-section-title .more { color: var(--stu-sub); font-size: 12px; }
 .stu-card { background: var(--stu-card); border-radius: var(--stu-radius); box-shadow: var(--stu-shadow); }
 
-/* ---------- 首页轮播 ---------- */
-.stu-banner { position: relative; height: 160px; border-radius: 10px; overflow: hidden; background: #dfe9f9; margin: 4px 0 0; }
+/* ---------- 首页运营活动轮播（真 App 活动位样式） ---------- */
+.stu-banner { position: relative; height: 110px; border-radius: 8px; overflow: hidden; background: #dfe9f9; margin: 8px 8px 0; }
 .stu-banner-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; background-size: cover; background-position: center; }
 .stu-banner-slide.active { opacity: 1; }
-.stu-banner-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 18px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
-.stu-banner-text h1 { font-size: 20px; margin: 0 0 6px; line-height: 1.3; }
-.stu-banner-text p { font-size: 12px; margin: 0 0 12px; max-width: 230px; }
-.stu-banner-text .stu-btn { align-self: flex-start; padding: 5px 12px; font-size: 12px; }
+.stu-banner-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 16px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.stu-banner-text h1 { font-size: 15px; margin: 0 0 2px; line-height: 1.3; }
+.stu-banner-text p { font-size: 11px; margin: 0 0 8px; max-width: 230px; }
+.stu-banner-text .stu-btn { align-self: flex-start; padding: 3px 10px; font-size: 11px; }
 .stu-banner-dots { position: absolute; bottom: 10px; right: 12px; display: flex; gap: 5px; }
 .stu-banner-dot { width: 6px; height: 6px; border-radius: 50%; border: 0; background: rgba(255,255,255,.55); padding: 0; }
 .stu-banner-dot.active { width: 14px; border-radius: 4px; background: #fff; }
 .stu-banner-arrow { display: none; }
 
-/* ---------- 分类条 ---------- */
-.stu-cats { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
+/* ---------- 频道条（真 App：文字 tab + 选中粉色下划线） ---------- */
+.stu-channels-wrap { display: flex; align-items: center; background: #fff; border-bottom: 1px solid #f1f2f3; }
+.stu-channels-wrap .stu-cats { flex: 1; min-width: 0; border-bottom: 0; }
+.stu-cats { display: flex; align-items: center; overflow-x: auto; padding: 0 8px; background: #fff; scrollbar-width: none; border-bottom: 1px solid #f1f2f3; }
 .stu-cats::-webkit-scrollbar { display: none; }
-.stu-cat { flex: 0 0 auto; padding: 6px 14px; border-radius: 16px; background: #fff; color: #61666d; font-size: 13px; box-shadow: var(--stu-shadow); transition: background .2s, color .2s; }
-.stu-cat.active { background: var(--stu-pink); color: #fff; }
+.stu-cat { flex: 0 0 auto; padding: 8px 11px; color: #61666d; font-size: 15px; position: relative; line-height: 22px; }
+.stu-cat.active { color: #18191c; font-weight: 700; }
+.stu-cat.active::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 2px; width: 18px; height: 3px; border-radius: 2px; background: var(--stu-pink); }
+.stu-cat-more { flex: 0 0 30px; height: 34px; display: flex; align-items: center; justify-content: center; color: #61666d; border-left: 1px solid #f1f2f3; }
+.stu-cat-more .icon { width: 16px; height: 16px; }
 
-/* ---------- 视频卡片（双列信息流） ---------- */
-.stu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 9px; }
-.stu-video-card { display: block; background: transparent; border-radius: 8px; overflow: hidden; animation: stu-rise .4s ease both; }
+/* ---------- 视频卡片（真 App 双列瀑布流：无阴影无底色） ---------- */
+.stu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; padding: 10px 8px 0; }
+.stu-video-card { display: block; background: transparent; border-radius: 6px; overflow: hidden; animation: stu-rise .4s ease both; }
 @keyframes stu-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.stu-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e9edf3; border-radius: 8px; }
+.stu-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #e9edf3; border-radius: 6px; }
 .stu-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.stu-duration { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; border-radius: 3px; padding: 0 5px; font-size: 10px; line-height: 16px; }
-.stu-play-badge { position: absolute; left: 6px; top: 6px; background: rgba(0,0,0,.45); color: #fff; border-radius: 3px; padding: 0 5px; font-size: 10px; line-height: 16px; display: flex; gap: 3px; align-items: center; }
-.stu-play-badge .icon { width: 12px; height: 12px; }
+.stu-cover-stats { position: absolute; left: 6px; bottom: 6px; color: #fff; font-size: 11px; line-height: 1; display: flex; align-items: center; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+.stu-cover-stats .icon { width: 13px; height: 13px; margin-right: 2px; }
+.stu-stat-gap { width: 6px; }
+.stu-duration { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.55); color: #fff; border-radius: 3px; padding: 0 5px; font-size: 11px; line-height: 17px; }
 .stu-video-info { padding: 6px 1px 0; }
 .stu-video-title { font-size: 13px; font-weight: 600; line-height: 1.4; height: 36px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.stu-video-meta { display: flex; justify-content: space-between; color: var(--stu-sub); font-size: 11px; margin-top: 3px; gap: 4px; }
+.stu-video-meta { color: var(--stu-sub); font-size: 11px; margin-top: 2px; }
 .stu-video-meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stu-pager { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; margin: 18px 0 6px; }
 .stu-pager button { border: 1px solid var(--stu-line); background: #fff; border-radius: 6px; min-width: 32px; height: 30px; padding: 0 8px; font-size: 12px; color: #61666d; }

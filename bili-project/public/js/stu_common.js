@@ -38,18 +38,20 @@ function stuBuildShell() {
   document.body.insertBefore(status, document.body.firstChild);
 
   const bar = document.createElement('header');
-  bar.className = 'stu-appbar';
+  bar.className = 'stu-appbar' + (cfg.logo ? ' stu-appbar--home' : '');
   let left = '';
   if (cfg.back) left = `<a class="stu-appbar-back" href="javascript:history.length>1?history.back():location.href='/index.html'" aria-label="返回">‹</a>`;
-  else if (cfg.logo) left = `<a class="stu-appbar-logo" href="/index.html"><span class="stu-logo-mark"></span>bilibili</a>`;
+  else if (cfg.logo) left = `<a class="stu-appbar-logo" href="/index.html" aria-label="哔哩哔哩首页"><svg class="icon"><use href="/assets/icons.svg#i-tvlogo"></use></svg></a>`;
   let center = '';
   if (cfg.search) {
     const kw = new URLSearchParams(location.search).get('kw') || '';
-    center = `<div class="stu-search"><input id="stuSearchInput" placeholder="搜索视频、UP主" value="${stuEscape(kw)}" aria-label="搜索">
-      <button id="stuSearchBtn" aria-label="搜索"><svg class="icon"><use href="/assets/icons.svg#i-search"></use></svg></button></div>`;
+    center = `<div class="stu-search"><svg class="icon"><use href="/assets/icons.svg#i-search"></use></svg><input id="stuSearchInput" placeholder="搜索视频、番剧、UP主或活动" value="${stuEscape(kw)}" aria-label="搜索"></div>`;
   } else if (!cfg.logo) center = `<span class="stu-appbar-title">${stuEscape(cfg.title)}</span>`;
-  const right = `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的">
-    <img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
+  const right = cfg.logo
+    ? `<a class="stu-appbar-icon" href="/list.html" aria-label="游戏"><svg class="icon"><use href="/assets/icons.svg#i-gamepad"></use></svg></a>
+       <a class="stu-appbar-icon stu-msg" href="/search.html" aria-label="消息"><svg class="icon"><use href="/assets/icons.svg#i-msg"></use></svg></a>`
+    : `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的">
+       <img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
   bar.innerHTML = left + center + right;
   document.body.insertBefore(bar, status.nextSibling);
 
@@ -101,10 +103,10 @@ function stuFormatNum(n) {
 function stuCardHtml(v) {
   return `<a class="stu-video-card" href="/detail.html?id=${v.id}">
     <div class="stu-cover"><img src="${stuEscape(v.cover)}" alt="封面" loading="lazy">
-      <span class="stu-play-badge"><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg>${stuFormatNum(v.views)}</span>
+      <span class="stu-cover-stats"><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg>${stuFormatNum(v.views)}<i class="stu-stat-gap"></i><svg class="icon"><use href="/assets/icons.svg#i-heart"></use></svg>${stuFormatNum(v.likes)}</span>
       <span class="stu-duration">${stuEscape(v.duration)}</span></div>
     <div class="stu-video-info"><div class="stu-video-title">${stuEscape(v.title)}</div>
-      <div class="stu-video-meta"><span>UP · ${stuEscape(v.author)}</span></div>
+      <div class="stu-video-meta"><span>${stuEscape(v.author)}</span></div>
     </div></a>`;
 }
 

@@ -41,6 +41,9 @@ async function stuLlmRecommend(body) {
   if (apiKey) {
     const base = (process.env.LLM_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
     const model = process.env.LLM_MODEL || 'gpt-4o-mini';
+    const userPrompt = `关键词：${keyword}\n候选视频：${JSON.stringify(candidates)}`;
+    console.log('[LLM] system prompt →\n' + STU_SYSTEM_PROMPT);
+    console.log('[LLM] user prompt →\n' + userPrompt);
     const resp = await fetch(`${base}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
@@ -49,18 +52,20 @@ async function stuLlmRecommend(body) {
         temperature: 0.7,
         messages: [
           { role: 'system', content: STU_SYSTEM_PROMPT },
-          { role: 'user', content: `关键词：${keyword}\n候选视频：${JSON.stringify(candidates)}` }
+          { role: 'user', content: userPrompt }
         ]
       })
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const data = await resp.json();
     const text = data.choices?.[0]?.message?.content || '[]';
+    console.log(`[LLM] response ← (${model})\n` + text);
     const reasons = JSON.parse(text.replace(/^```json\s*|```$/g, '').trim());
     return { source: 'llm-api', model, keyword, reasons };
   }
 
   const reasons = candidates.map(c => ({ id: c.id, reason: stuPickReason(c.title, keyword) }));
+  console.log('[LLM] fallback（未配置密钥）←\n' + JSON.stringify(reasons));
   return { source: 'pregenerated-hunyuan', model: '腾讯混元 Hy（开发阶段生成）', keyword, reasons };
 }
 

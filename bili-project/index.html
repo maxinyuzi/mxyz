@@ -9,7 +9,12 @@
   <link rel="stylesheet" href="/css/stu_main.css">
 </head>
 <body>
-<main class="stu-wrap">
+<main class="stu-wrap stu-home">
+  <div class="stu-channels-wrap">
+    <div class="stu-cats" id="stuCats"></div>
+    <span class="stu-cat-more"><svg class="icon"><use href="/assets/icons.svg#i-down"></use></svg></span>
+  </div>
+
   <section class="stu-banner" id="stuBanner">
     <div class="stu-banner-slide active" style="background-image:url('/assets/banner.svg')"></div>
     <div class="stu-banner-slide" style="background:linear-gradient(120deg,#ff9a9e,#fecfef)"></div>
@@ -22,19 +27,17 @@
     <div class="stu-banner-dots" id="stuBannerDots"></div>
   </section>
 
-  <div class="stu-cats" id="stuCats"></div>
-
-  <div class="stu-section-title">
+  <div class="stu-section-title" style="margin:14px 10px 0">
     <h2>推荐视频</h2>
-    <div class="stu-tabs" id="stuHomeTabs" style="margin:0">
+    <div class="stu-sort" id="stuHomeTabs" style="margin:0">
       <button class="stu-tab active" data-sort="hot">热门</button>
       <button class="stu-tab" data-sort="new">最新</button>
     </div>
   </div>
   <div class="stu-grid" id="stuVideoGrid"></div>
 
-  <div class="stu-section-title"><h2>AI 智能推荐</h2><span class="more">大模型生成</span></div>
-  <section class="stu-llm-box">
+  <div class="stu-section-title" style="margin:16px 10px 10px"><h2>AI 智能推荐</h2><span class="more">大模型生成</span></div>
+  <section class="stu-llm-box" style="margin:0 8px">
     <div class="stu-admin-toolbar">
       <input id="stuLlmKeyword" placeholder="输入感兴趣的内容，如：JavaScript" value="前端">
       <button class="stu-btn" id="stuLlmBtn">生成推荐</button>
