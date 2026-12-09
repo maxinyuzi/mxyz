@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的项目 - bilibili首页图标库 - iconfont</title>
+    <style>
+        /* ========== 全局 ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f4f5f7;
+            color: #333;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* ========== 顶栏（仿 iconfont.cn）========== */
+        .if-header {
+            display: flex;
+            align-items: center;
+            height: 56px;
+            padding: 0 24px;
+            background: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .if-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #4a90d9;
+        }
+        /* logo 方块 A */
+        .if-logo-mark {
+            width: 28px;
+            height: 28px;
+            background: #4a90d9;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .if-nav { display: flex; gap: 28px; margin-left: 40px; font-size: 14px; color: #666; }
+        .if-nav a:hover { color: #4a90d9; }
+        .if-nav a.on { color: #4a90d9; font-weight: 600; }
+        .if-header-right { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 14px; color: #666; }
+        .if-user {
+            width: 30px; height: 30px;
+            background: #fb7299;
+            border-radius: 50%;
+            color: #fff; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ========== 项目信息条 ========== */
+        .if-project {
+            max-width: 1100px;
+            margin: 20px auto 0;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .if-project h1 { font-size: 18px; }
+        .if-project .tag {
+            font-size: 12px;
+            color: #4a90d9;
+            background: #e8f1fb;
+            border: 1px solid #b9d7f5;
+            border-radius: 3px;
+            padding: 1px 8px;
+        }
+        .if-project .code {
+            font-size: 12px;
+            color: #999;
+            background: #fff;
+            border: 1px dashed #ccc;
+            border-radius: 3px;
+            padding: 3px 10px;
+            font-family: Consolas, monospace;
+        }
+        .if-actions { margin-left: auto; display: flex; gap: 10px; }
+        .btn {
+            font-size: 13px;
+            padding: 7px 16px;
+            border-radius: 4px;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            color: #555;
+            cursor: pointer;
+        }
+        .btn.primary { background: #4a90d9; border-color: #4a90d9; color: #fff; }
+        .btn:hover { opacity: 0.9; }
+
+        /* ========== 使用方式 Tabs ========== */
+        .if-tabs {
+            max-width: 1100px;
+            margin: 16px auto 0;
+            padding: 0 16px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .if-tabs a {
+            font-size: 14px;
+            padding: 8px 14px;
+            color: #666;
+            border-bottom: 2px solid transparent;
+        }
+        .if-tabs a.on { color: #4a90d9; border-bottom-color: #4a90d9; font-weight: 600; }
+
+        /* ========== 代码提示条 ========== */
+        .if-tip {
+            max-width: 1100px;
+            margin: 14px auto 0;
+            padding: 0 16px;
+        }
+        .if-tip code {
+            display: block;
+            background: #2d2d2d;
+            color: #9cdcfe;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            line-height: 1.7;
+        }
+        .if-tip .k { color: #c586c0; }
+        .if-tip .s { color: #ce9178; }
+
+        /* ========== 图标网格 ========== */
+        .if-grid {
+            max-width: 1100px;
+            margin: 20px auto 40px;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+        }
+        .icon-card {
+            background: #fff;
+            border: 1px solid #ececec;
+            border-radius: 6px;
+            padding: 20px 10px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+        .icon-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(74, 144, 217, 0.18);
+            border-color: #4a90d9;
+        }
+        .icon-card .glyph { height: 44px; display: flex; align-items: center; justify-content: center; }
+        .icon-card svg { width: 32px; height: 32px; }
+        .icon-card .name {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .icon-card .unicode {
+            margin-top: 4px;
+            font-size: 11px;
+            color: #aaa;
+            font-family: Consolas, monospace;
+            transition: color 0.2s;
+        }
+        .icon-card:hover .unicode { color: #4a90d9; }
+        /* 悬浮操作层：下载 / 复制代码 */
+        .icon-card .ops {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            display: flex;
+            transform: translateY(100%);
+            transition: transform 0.25s;
+        }
+        .icon-card:hover .ops { transform: translateY(0); }
+        .ops span {
+            flex: 1;
+            background: #4a90d9;
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 0;
+        }
+        .ops span + span { background: #6aa9e6; }
+
+        /* ========== 图标颜色：通过 CSS 类控制 fill / stroke ========== */
+        .ic { fill: currentColor; stroke: none; }
+        .ic.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* 不同分组的颜色示例 */
+        .c-pink  { color: #fb7299; }
+        .c-blue  { color: #4a90d9; }
+        .c-dark  { color: #18191c; }
+        .c-gray  { color: #9499a0; }
+
+        /* ========== 页脚说明 ========== */
+        .if-footer {
+            max-width: 1100px;
+            margin: 0 auto 50px;
+            padding: 0 16px;
+            font-size: 13px;
+            color: #999;
+            line-height: 1.9;
+        }
+        .if-footer b { color: #666; }
+    </style>
+</head>
+<body>
+
+    <!-- 顶栏 -->
+    <header class="if-header">
+        <a class="if-logo" href="#">
+            <span class="if-logo-mark">A</span>
+            iconfont
+        </a>
+        <nav class="if-nav">
+            <a href="#">首页</a>
+            <a href="#">素材库</a>
+            <a href="#" class="on">我的项目</a>
+            <a href="#">帮助中心</a>
+        </nav>
+        <div class="if-header-right">
+            <span>bilibili四级项目</span>
+            <span class="if-user">B</span>
+        </div>
+    </header>
+
+    <!-- 项目信息 -->
+    <div class="if-project">
+        <h1>bilibili手机端首页</h1>
+        <span class="tag">Color 图标</span>
+        <span class="code">font_family: iconfont &nbsp;|&nbsp; 项目图标数：12</span>
+        <div class="if-actions">
+            <button class="btn">下载至本地</button>
+            <button class="btn primary">添加到项目</button>
+        </div>
+    </div>
+
+    <!-- 引用方式 Tabs -->
+    <div class="if-tabs">
+        <a href="#" class="on">font-class 引用</a>
+        <a href="#">unicode 引用</a>
+        <a href="#">symbol 引用</a>
+    </div>
+
+    <!-- 引用代码提示 -->
+    <div class="if-tip">
+        <code>
+            <span class="k">&lt;link</span> rel=<span class="s">"stylesheet"</span> href=<span class="s">"iconfont/iconfont.css"</span><span class="k">&gt;</span><br>
+            <span class="k">&lt;span</span> class=<span class="s">"iconfont icon-search"</span><span class="k">&gt;&lt;/span&gt;</span> &nbsp;&nbsp;// 挑选相应图标并获取 font-class 名称，应用于页面
+        </code>
+    </div>
+
+    <!-- 图标网格：本项目 12 枚图标 -->
+    <div class="if-grid">
+
+        <!-- 搜索 -->
+        <div class="icon-card">
+            <div class="glyph c-gray">
+                <svg viewBox="0 0 24 24"><circle class="ic line" cx="10" cy="10" r="6.5"/><line class="ic line" x1="15.2" y1="15.2" x2="20.5" y2="20.5"/></svg>
+            </div>
+            <p class="name">搜索 search</p>
+            <p class="unicode">icon-search</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 游戏 -->
+        <div class="icon-card">
+            <div class="glyph c-dark">
+                <svg viewBox="0 0 24 24"><path class="ic line" d="M7 8 h10 a5 5 0 0 1 5 5 v3 a3 3 0 0 1 -5.4 1.8 L15 16 H9 l-1.6 1.8 A3 3 0 0 1 2 16 v-3 a5 5 0 0 1 5-5 Z"/><line class="ic line" x1="8" y1="11" x2="8" y2="15"/><line class="ic line" x1="6" y1="13" x2="10" y2="13"/><circle class="ic" cx="16" cy="12" r="1.2"/><circle class="ic" cx="18.5" cy="14" r="1.2"/></svg>
+            </div>
+            <p class="name">游戏 game</p>
+            <p class="unicode">icon-game</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 消息信封 -->
+        <div class="icon-card">
+            <div class="glyph c-dark">
+                <svg viewBox="0 0 24 24"><rect class="ic line" x="2.5" y="5" width="19" height="14" rx="2.5"/><path class="ic line" d="M3.5 6.5 L12 13 L20.5 6.5"/></svg>
+            </div>
+            <p class="name">消息 message</p>
+            <p class="unicode">icon-message</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 未读徽标 -->
+        <div class="icon-card">
+            <div class="glyph c-pink">
+                <svg viewBox="0 0 24 24"><circle class="ic" cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text></svg>
+            </div>
+            <p class="name">未读徽标 badge</p>
+            <p class="unicode">icon-badge</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 点赞 -->
+        <div class="icon-card">
+            <div class="glyph c-pink">
+                <svg viewBox="0 0 24 24"><path class="ic line" d="M7 10 v10 H4 a1 1 0 0 1 -1 -1 v-8 a1 1 0 0 1 1 -1 h3 Z M9 20 V10 l3.2 -6 a2 2 0 0 1 2.8 2 L14 9 h5 a2 2 0 0 1 2 2.3 l-1.2 7 A2 2 0 0 1 17.8 20 Z"/></svg>
+            </div>
+            <p class="name">点赞 like</p>
+            <p class="unicode">icon-like</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 播放 -->
+        <div class="icon-card">
+            <div class="glyph c-dark">
+                <svg viewBox="0 0 24 24"><path class="ic" d="M8 5 L19 12 L8 19 Z"/></svg>
+            </div>
+            <p class="name">播放 play</p>
+            <p class="unicode">icon-play</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 弹幕 -->
+        <div class="icon-card">
+            <div class="glyph c-dark">
+                <svg viewBox="0 0 24 24"><rect class="ic line" x="3" y="5" width="18" height="13" rx="3"/><rect class="ic" x="7" y="9" width="4" height="2" rx="1"/><rect class="ic" x="13" y="12" width="4" height="2" rx="1"/></svg>
+            </div>
+            <p class="name">弹幕 danmaku</p>
+            <p class="unicode">icon-danmaku</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 更多（竖点） -->
+        <div class="icon-card">
+            <div class="glyph c-gray">
+                <svg viewBox="0 0 24 24"><circle class="ic" cx="12" cy="5" r="1.8"/><circle class="ic" cx="12" cy="12" r="1.8"/><circle class="ic" cx="12" cy="19" r="1.8"/></svg>
+            </div>
+            <p class="name">更多 more</p>
+            <p class="unicode">icon-more</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 首页 -->
+        <div class="icon-card">
+            <div class="glyph c-pink">
+                <svg viewBox="0 0 24 24"><path class="ic" d="M4 11 L12 4 L20 11 V19 a1.5 1.5 0 0 1 -1.5 1.5 H14.5 V15 h-5 v5.5 H5.5 A1.5 1.5 0 0 1 4 19 Z"/></svg>
+            </div>
+            <p class="name">首页 home</p>
+            <p class="unicode">icon-home</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 关注（风车） -->
+        <div class="icon-card">
+            <div class="glyph c-gray">
+                <svg viewBox="0 0 24 24"><line class="ic line" x1="12" y1="4" x2="12" y2="20" stroke-width="3.4"/><line class="ic line" x1="4" y1="12" x2="20" y2="12" stroke-width="3.4"/></svg>
+            </div>
+            <p class="name">关注 follow</p>
+            <p class="unicode">icon-follow</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 会员购 -->
+        <div class="icon-card">
+            <div class="glyph c-pink">
+                <svg viewBox="0 0 24 24"><path class="ic line" d="M5 8 h14 l-1.2 12 a1.5 1.5 0 0 1 -1.5 1.3 H7.7 A1.5 1.5 0 0 1 6.2 20 Z"/><path class="ic line" d="M9 10 V7 a3 3 0 0 1 6 0 v3"/></svg>
+            </div>
+            <p class="name">会员购 mall</p>
+            <p class="unicode">icon-mall</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+
+        <!-- 电视机（我的 / 默认头像） -->
+        <div class="icon-card">
+            <div class="glyph c-gray">
+                <svg viewBox="0 0 64 48"><path class="ic line" d="M12 4 L22 13 M52 4 L42 13" stroke-width="5"/><rect class="ic line" x="6" y="13" width="52" height="30" rx="9" stroke-width="5"/><rect class="ic" x="17" y="22" width="7" height="9" rx="3"/><rect class="ic" x="40" y="22" width="7" height="9" rx="3"/></svg>
+            </div>
+            <p class="name">电视机 tv</p>
+            <p class="unicode">icon-tv</p>
+            <div class="ops"><span>下载</span><span>复制代码</span></div>
+        </div>
+    </div>
+
+    <!-- 页脚说明 -->
+    <footer class="if-footer">
+        <b>使用说明：</b>本项目共绘制 12 枚线性图标，覆盖 B 站手机端首页全部图标位（顶部栏、卡片信息条、底部导航）。
+        实际页面中采用与 iconfont 相同的工程方式管理：图标统一命名（icon-xxx）、通过 CSS 类控制颜色（currentColor 继承），
+        与线上 iconfont 的 font-class 引用方式一一对应，便于后续替换为真实字体图标。
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--
+  rank.html — 排行榜页：分区选项卡 + 播放量排行（接口数据驱动）
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>排行榜 - 哔哩哔哩 (゜-゜)つロ 干杯~ | maxinyuzi</title>
+  <link rel="stylesheet" href="css/maxinyuzi.css">
+  <link rel="stylesheet" href="fonts/maicon.css">
+</head>
+<body>
+  <div class="ma-app">
+    <header class="ma-header">
+      <i class="maicon maicon-back"></i>
+      <h1 class="ma-header-title">排行榜</h1>
+      <span class="ma-header-side"></span>
+    </header>
+
+    <main class="ma-main">
+      <nav class="ma-tabs" id="maTabs"></nav>
+      <div class="ma-loading" id="maLoading" style="display:none"><i></i></div>
+      <section id="maRankList"></section>
+    </main>
+
+    <nav class="ma-tabbar"></nav>
+    <div class="ma-backtop"><i class="maicon maicon-back" style="transform:rotate(90deg)"></i></div>
+    <footer class="ma-footer">bilibili 手机端仿制 · 三级项目 · maxinyuzi 24002120214</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/rank.js"></script>
+</body>
+</html>

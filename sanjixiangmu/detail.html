@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  detail.html — 视频/内容详情页（三级页面）：URL传参取id、Canvas弹幕、点赞收藏、AI总结、评论、相关推荐
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>视频详情 - 哔哩哔哩 (゜-゜)つロ 干杯~ | maxinyuzi</title>
+  <link rel="stylesheet" href="css/maxinyuzi.css">
+  <link rel="stylesheet" href="fonts/maicon.css">
+</head>
+<body>
+  <div class="ma-app">
+    <header class="ma-header">
+      <i class="maicon maicon-back"></i>
+      <h1 class="ma-header-title">视频详情</h1>
+      <span class="ma-header-side"></span>
+    </header>
+
+    <main class="ma-main">
+      <!-- 播放器：封面 + Canvas 弹幕层（动画：canvas弹幕） -->
+      <section class="ma-player">
+        <img id="maCover" src="" alt="视频封面">
+        <canvas class="ma-danmaku-canvas" id="maDanmakuCanvas"></canvas>
+        <div class="ma-play-mask" id="maPlayMask"><i class="maicon maicon-play"></i></div>
+        <div class="ma-dm-input">
+          <input id="maDmInput" type="text" maxlength="30" placeholder="发个弹幕见证当下">
+          <button id="maDmSend">发送</button>
+        </div>
+      </section>
+
+      <!-- 视频信息 -->
+      <section class="ma-video-block">
+        <h1 class="ma-video-title" id="maTitle"></h1>
+        <div class="ma-video-stats" id="maStats"></div>
+        <!-- 点赞/投币/收藏/分享（本地存储：收藏状态） -->
+        <div class="ma-action-bar" id="maActionBar">
+          <div class="ma-action" data-act="like"><i class="maicon maicon-like"></i><span>点赞</span></div>
+          <div class="ma-action" data-act="coin"><i class="maicon maicon-coin"></i><span>投币</span></div>
+          <div class="ma-action" data-act="star"><i class="maicon maicon-star"></i><span>收藏</span></div>
+          <div class="ma-action" data-act="share"><i class="maicon maicon-more"></i><span>分享</span></div>
+        </div>
+        <!-- UP主信息 -->
+        <div class="ma-up-row">
+          <img class="ma-avatar" id="maUpAvatar" src="" alt="UP主头像">
+          <div>
+            <p class="ma-up-name" id="maUpName"></p>
+            <p class="ma-up-sign" id="maUpSign"></p>
+          </div>
+        </div>
+        <p class="ma-desc" id="maDesc"></p>
+        <div class="ma-tags" id="maTags"></div>
+
+        <!-- LLM 调用：AI 视频总结（大模型接口预留） -->
+        <div class="ma-ai-box">
+          <div class="ma-ai-head">
+            <i class="maicon maicon-play"></i>AI 视频总结
+            <button class="ma-ai-btn" id="maAiBtn">生成总结</button>
+          </div>
+          <p class="ma-ai-text" id="maAiText"></p>
+        </div>
+      </section>
+
+      <!-- 相关推荐 -->
+      <section class="ma-video-block">
+        <h3 class="ma-sec-title" style="padding:0 0 6px">相关推荐</h3>
+        <div id="maRelated"></div>
+      </section>
+
+      <!-- 评论 -->
+      <section class="ma-video-block">
+        <h3 class="ma-sec-title" style="padding:0 0 6px">评论 <span id="maCmCount" style="font-size:12px;color:var(--ma-sub)"></span></h3>
+        <div id="maComments"></div>
+      </section>
+    </main>
+
+    <nav class="ma-tabbar"></nav>
+    <div class="ma-backtop"><i class="maicon maicon-back" style="transform:rotate(90deg)"></i></div>
+    <footer class="ma-footer">bilibili 手机端仿制 · 三级项目 · maxinyuzi 24002120214</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

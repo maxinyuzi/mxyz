@@ -1,0 +1,22 @@
+/* maicon.css — 自定义图标字体（本地） 姓名（拼音）：maxinyuzi 学号：24002120214 时间：2026-12-04 */
+@font-face {
+  font-family: 'maicon';
+  src: url('maicon.ttf') format('truetype');
+  font-weight: normal; font-style: normal; font-display: block;
+}
+.maicon { font-family: 'maicon' !important; font-style: normal; font-weight: normal;
+  display: inline-block; line-height: 1; -webkit-font-smoothing: antialiased; }
+.maicon-home::before { content: '\e600'; }
+.maicon-search::before { content: '\e601'; }
+.maicon-play::before { content: '\e602'; }
+.maicon-tv::before { content: '\e603'; }
+.maicon-user::before { content: '\e604'; }
+.maicon-back::before { content: '\e605'; }
+.maicon-down::before { content: '\e606'; }
+.maicon-more::before { content: '\e607'; }
+.maicon-like::before { content: '\e608'; }
+.maicon-star::before { content: '\e609'; }
+.maicon-coin::before { content: '\e60a'; }
+.maicon-danmaku::before { content: '\e60b'; }
+.maicon-fire::before { content: '\e60c'; }
+.maicon-history::before { content: '\e60d'; }

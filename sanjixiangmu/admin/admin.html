@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  admin/admin.html — 后台管理：仪表盘（ECharts）+ 视频/分区/用户三实体增删改查（搜索、分页、鉴权拦截）
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 哔哩哔哩手机端仿制 | maxinyuzi</title>
+  <link rel="stylesheet" href="../css/maxinyuzi.css">
+  <link rel="stylesheet" href="../fonts/maicon.css">
+</head>
+<body class="ma-admin-body">
+  <div class="ma-admin-layout">
+    <!-- 顶栏 -->
+    <header class="ma-admin-topbar">
+      <span class="ma-logo">bilibili 后台</span>
+      <nav class="ma-admin-tabs" id="maAdminTabs">
+        <span class="ma-admin-tab is-active" data-tab="dash">仪表盘</span>
+        <span class="ma-admin-tab" data-tab="videos">视频管理</span>
+        <span class="ma-admin-tab" data-tab="cats">分区管理</span>
+        <span class="ma-admin-tab" data-tab="users">用户管理</span>
+      </nav>
+      <div class="ma-admin-topbar-user">
+        <img class="ma-avatar" id="maAdminAvatar" src="../images/avatar1.jpg" alt="管理员">
+        <span id="maAdminName">—</span>
+        <a href="/index.html" style="color:var(--ma-blue)">返回前台</a>
+      </div>
+    </header>
+
+    <main class="ma-admin-main">
+      <!-- 仪表盘 -->
+      <section id="maTab-dash">
+        <div class="ma-stat-grid">
+          <div class="ma-stat-card"><i class="maicon maicon-play"></i><b id="maStatVideos">0</b><span>视频总数</span></div>
+          <div class="ma-stat-card"><i class="maicon maicon-user"></i><b id="maStatUsers">0</b><span>用户总数</span></div>
+          <div class="ma-stat-card"><i class="maicon maicon-danmaku"></i><b id="maStatComments">0</b><span>评论总数</span></div>
+          <div class="ma-stat-card"><i class="maicon maicon-fire"></i><b id="maStatPlays">0</b><span>总播放量</span></div>
+        </div>
+        <div class="ma-chart-grid">
+          <div class="ma-chart-box"><h4>各分区视频数量</h4><div class="ma-chart" id="maChartCategory"></div></div>
+          <div class="ma-chart-box"><h4>近 7 天新增视频</h4><div class="ma-chart" id="maChartWeek"></div></div>
+        </div>
+        <div class="ma-chart-box"><h4>播放量 TOP5 视频</h4><div class="ma-chart" id="maChartTop"></div></div>
+      </section>
+
+      <!-- 通用实体管理面板（JS 动态填充表头/表体） -->
+      <section class="ma-panel" id="maTab-entity" style="display:none">
+        <div class="ma-panel-head">
+          <h3 id="maEntityTitle">管理</h3>
+          <input class="ma-input" id="maEntityKw" type="search" placeholder="输入关键词搜索">
+          <button class="ma-btn ma-btn-primary" style="width:auto;height:34px;border-radius:17px" id="maEntityAdd">新增</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="ma-table">
+            <thead id="maEntityHead"></thead>
+            <tbody id="maEntityBody"></tbody>
+          </table>
+        </div>
+        <div class="ma-pager">
+          <button id="maPagePrev">上一页</button>
+          <span class="ma-pager-info" id="maPageInfo">1 / 1 页，共 0 条</span>
+          <button id="maPageNext">下一页</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="ma-modal-mask" id="maModalMask">
+    <form class="ma-modal" id="maModalForm" novalidate>
+      <h3 id="maModalTitle">新增</h3>
+      <div id="maModalFields"></div>
+      <div class="ma-modal-foot">
+        <button class="ma-btn ma-btn-ghost" type="button" id="maModalCancel">取消</button>
+        <button class="ma-btn ma-btn-primary" type="submit" style="width:auto" id="maModalSave">保存</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="../js/lib/echarts.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

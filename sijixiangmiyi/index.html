@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>哔哩哔哩 (゜-゜)つロ 干杯~-bilibili</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ==================== 顶部栏：头像 + 搜索 + 图标 ==================== -->
+    <header class="m-topbar">
+        <a href="#" class="m-avatar">
+            <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 4 L22 13 M52 4 L42 13" stroke="#9499a0" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <rect x="6" y="13" width="52" height="30" rx="9" fill="none" stroke="#9499a0" stroke-width="5"/>
+                <rect x="17" y="22" width="7" height="9" rx="3" fill="#9499a0"/>
+                <rect x="40" y="22" width="7" height="9" rx="3" fill="#9499a0"/>
+            </svg>
+        </a>
+
+        <div class="m-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="6.5" fill="none" stroke="#9499a0" stroke-width="2.2"/>
+                <line x1="15.2" y1="15.2" x2="20.5" y2="20.5" stroke="#9499a0" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span class="m-search-text">英语六级梁伟</span>
+        </div>
+
+        <div class="m-top-icons">
+            <a href="#" class="m-icon" aria-label="游戏">
+                <svg viewBox="0 0 24 24" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 8 h10 a5 5 0 0 1 5 5 v3 a3 3 0 0 1 -5.4 1.8 L15 16 H9 l-1.6 1.8 A3 3 0 0 1 2 16 v-3 a5 5 0 0 1 5-5 Z" fill="none" stroke="#18191c" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="8" y1="11" x2="8" y2="15" stroke="#18191c" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="6" y1="13" x2="10" y2="13" stroke="#18191c" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="16" cy="12" r="1.2" fill="#18191c"/>
+                    <circle cx="18.5" cy="14" r="1.2" fill="#18191c"/>
+                </svg>
+            </a>
+            <a href="#" class="m-icon m-msg" aria-label="消息">
+                <svg viewBox="0 0 24 24" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="#18191c" stroke-width="2"/>
+                    <path d="M3.5 6.5 L12 13 L20.5 6.5" fill="none" stroke="#18191c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="m-badge">1</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== 标签栏：直播 推荐 热门 ... ==================== -->
+    <nav class="m-tabs">
+        <a href="#">直播</a>
+        <a href="#" class="active">推荐</a>
+        <a href="#">热门</a>
+        <a href="#">動畫</a>
+        <a href="#">影视</a>
+        <a href="#">新征稿</a>
+        <a href="#" class="m-tabs-more" aria-label="更多分区">
+            <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+                <line x1="4" y1="7" x2="20" y2="7" stroke="#18191c" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="4" y1="12" x2="20" y2="12" stroke="#18191c" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="4" y1="17" x2="20" y2="17" stroke="#18191c" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </a>
+    </nav>
+
+    <!-- ==================== 内容流 ==================== -->
+    <main class="m-feed">
+
+        <!-- 大卡片：视频截图 + 标题 + 点赞 -->
+        <div class="big-card">
+            <div class="big-screen">
+                <!-- CSS 重建的课堂思维导图画面 -->
+                <div class="mind-map">
+                    <span class="mm-tag green">四级必过</span>
+                    <span class="mm-tag green">六级必过</span>
+
+                    <div class="mm-center">我是瑞斯拜<br>2026年12月 四六级预测</div>
+
+                    <!-- 连接线 -->
+                    <i class="mm-line mm-line-h"></i>
+                    <i class="mm-line mm-line-v"></i>
+                    <i class="mm-line mm-line-l1"></i>
+                    <i class="mm-line mm-line-l2"></i>
+                    <i class="mm-line mm-line-l3"></i>
+
+                    <div class="mm-node mm-n1">预测卷3套</div>
+                    <div class="mm-node mm-n2">翻译</div>
+                    <div class="mm-node mm-n3">作文</div>
+                </div>
+                <!-- 播放器右下角元素 -->
+                <span class="mm-danmaku-on">弹</span>
+                <span class="mm-volume">
+                    <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 9 v6 h4 l5 4 V5 L8 9 Z" fill="#fff"/>
+                        <path d="M16 9 a4 4 0 0 1 0 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="mm-fullscreen">⛶</span>
+            </div>
+
+            <div class="big-info">
+                <p class="big-title">2026下 我是瑞斯拜四六级预测 预测卷 翻译作文</p>
+                <div class="big-actions">
+                    <span class="big-like">
+                        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 10 v10 H4 a1 1 0 0 1 -1 -1 v-8 a1 1 0 0 1 1 -1 h3 Z M9 20 V10 l3.2 -6 a2 2 0 0 1 2.8 2 L14 9 h5 a2 2 0 0 1 2 2.3 l-1.2 7 A2 2 0 0 1 17.8 20 Z" fill="none" stroke="#18191c" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                        <i>5089</i>
+                    </span>
+                    <span class="big-more">
+                        <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="5" r="1.6" fill="#9499a0"/>
+                            <circle cx="12" cy="12" r="1.6" fill="#9499a0"/>
+                            <circle cx="12" cy="19" r="1.6" fill="#9499a0"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 双列卡片流 -->
+        <div class="m-grid">
+
+            <!-- 卡1：四六级翻译 -->
+            <div class="m-card">
+                <div class="m-cover">
+                    <img src="images/mcover1.jpg" alt="封面">
+                    <div class="cover-overlay-text overlay-yellow">
+                        <span class="ov-line1">四六级翻译</span>
+                        <span class="ov-line2">必考单词专题</span>
+                        <span class="ov-tag">购</span>
+                    </div>
+                    <div class="m-stats">
+                        <span class="stat"><i class="ico-play"></i>12.7萬</span>
+                        <span class="stat"><i class="ico-dm"></i>509</span>
+                        <span class="duration">39:57</span>
+                    </div>
+                </div>
+                <p class="m-title">四六级翻译必考单词专题（持續更新中）</p>
+                <div class="m-foot">
+                    <span class="up-pill">
+                        <img src="images/avatar.jpg" alt="">
+                        梁伟考研英语
+                    </span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="5" r="1.6" fill="#9499a0"/>
+                        <circle cx="12" cy="12" r="1.6" fill="#9499a0"/>
+                        <circle cx="12" cy="19" r="1.6" fill="#9499a0"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 卡2：炸鸡广告 -->
+            <div class="m-card">
+                <div class="m-cover">
+                    <img src="images/mcover2.jpg" alt="封面">
+                    <div class="cover-overlay-text overlay-ad">
+                        <span class="ov-line1">超值汉堡炸鸡</span>
+                        <span class="ov-line2">4选1 <b class="price">¥11.9</b></span>
+                    </div>
+                    <div class="m-stats m-stats-plain">
+                        <span class="duration">39:57</span>
+                    </div>
+                </div>
+                <p class="m-title">超值汉堡炸鸡4选1仅需11.9</p>
+                <div class="m-foot">
+                    <span class="mini-link">
+                        <svg viewBox="0 0 24 24" width="13" height="13" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 14 a4 4 0 0 1 0 -5.6 l3 -3 a4 4 0 0 1 5.6 5.6 l-1.5 1.5 M14 10 a4 4 0 0 1 0 5.6 l-3 3 a4 4 0 0 1 -5.6 -5.6 l1.5 -1.5" fill="none" stroke="#9499a0" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        去小程序
+                    </span>
+                    <span class="ad-tag">广告</span>
+                </div>
+            </div>
+
+            <!-- 卡3：看剧学英语 -->
+            <div class="m-card">
+                <div class="m-cover">
+                    <img src="images/mcover3.jpg" alt="封面">
+                    <div class="cover-overlay-text overlay-drama">
+                        <span class="ov-line1">看剧</span>
+                        <span class="ov-line2">学英语</span>
+                    </div>
+                    <div class="m-stats">
+                        <span class="stat"><i class="ico-play"></i>86.2萬</span>
+                        <span class="stat"><i class="ico-dm"></i>1240</span>
+                        <span class="duration">24:18</span>
+                    </div>
+                </div>
+                <p class="m-title">跟着老友记学英语，口语提升看得见</p>
+                <div class="m-foot">
+                    <span class="up-pill">
+                        <img src="images/avatar.jpg" alt="">
+                        看剧学英语
+                    </span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="5" r="1.6" fill="#9499a0"/>
+                        <circle cx="12" cy="12" r="1.6" fill="#9499a0"/>
+                        <circle cx="12" cy="19" r="1.6" fill="#9499a0"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 卡4：何以当归II -->
+            <div class="m-card">
+                <div class="m-cover">
+                    <img src="images/mcover4.jpg" alt="封面">
+                    <div class="cover-overlay-text overlay-movie">
+                        <span class="ov-line1">何以当归</span>
+                        <span class="ov-line2">II</span>
+                    </div>
+                    <div class="m-stats">
+                        <span class="stat"><i class="ico-play"></i>210.4萬</span>
+                        <span class="stat"><i class="ico-dm"></i>3.6萬</span>
+                        <span class="duration">45:02</span>
+                    </div>
+                </div>
+                <p class="m-title">何以当归II：海峡两岸的深情凝望</p>
+                <div class="m-foot">
+                    <span class="up-pill">
+                        <img src="images/avatar.jpg" alt="">
+                        独家纪录片
+                    </span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="5" r="1.6" fill="#9499a0"/>
+                        <circle cx="12" cy="12" r="1.6" fill="#9499a0"/>
+                        <circle cx="12" cy="19" r="1.6" fill="#9499a0"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== 底部导航栏 ==================== -->
+    <nav class="m-tabbar">
+        <a href="#" class="tab-item active">
+            <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 11 L12 4 L20 11 V19 a1.5 1.5 0 0 1 -1.5 1.5 H14.5 V15 h-5 v5.5 H5.5 A1.5 1.5 0 0 1 4 19 Z" fill="currentColor"/>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="#" class="tab-item">
+            <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12 L12 4 M12 12 L20 12 M12 12 L12 20 M12 12 L4 12" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
+            <span>关注</span>
+        </a>
+        <a href="#" class="tab-add" aria-label="发布">
+            <svg viewBox="0 0 24 24" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="6" x2="12" y2="18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="6" y1="12" x2="18" y2="12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+        </a>
+        <a href="#" class="tab-item pink">
+            <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 8 h14 l-1.2 12 a1.5 1.5 0 0 1 -1.5 1.3 H7.7 A1.5 1.5 0 0 1 6.2 20 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 10 V7 a3 3 0 0 1 6 0 v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <text x="12" y="17.5" text-anchor="middle" font-size="6" fill="currentColor" font-weight="bold">会员</text>
+            </svg>
+            <span>会员购</span>
+        </a>
+        <a href="#" class="tab-item pink">
+            <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 4 L10 7 M17 4 L14 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <rect x="3.5" y="7" width="17" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="7" y="11" width="3" height="4" rx="1.2" fill="currentColor"/>
+                <rect x="14" y="11" width="3" height="4" rx="1.2" fill="currentColor"/>
+            </svg>
+            <span>我的</span>
+        </a>
+    </nav>
+
+</div>
+
+</body>
+</html>

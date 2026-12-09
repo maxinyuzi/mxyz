@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!--
+  register.html — 注册页：表单校验、图形验证码、注册接口
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>注册 - 哔哩哔哩 (゜-゜)つロ 干杯~ | maxinyuzi</title>
+  <link rel="stylesheet" href="css/maxinyuzi.css">
+  <link rel="stylesheet" href="fonts/maicon.css">
+</head>
+<body>
+  <div class="ma-app">
+    <header class="ma-header">
+      <i class="maicon maicon-back"></i>
+      <h1 class="ma-header-title">注册</h1>
+      <span class="ma-header-side"></span>
+    </header>
+
+    <main class="ma-main">
+      <form class="ma-form" id="maRegForm" novalidate>
+        <p class="ma-form-title">注册 bilibili</p>
+        <p class="ma-form-sub">欢迎加入 bilibili 大家庭~</p>
+
+        <div class="ma-field">
+          <label>用户名</label>
+          <input class="ma-input" id="maName" type="text" placeholder="4-16位，字母开头">
+          <p class="ma-err-msg" id="maNameErr"></p>
+        </div>
+
+        <div class="ma-field">
+          <label>密码</label>
+          <input class="ma-input" id="maPwd" type="password" placeholder="6-20位密码">
+          <p class="ma-err-msg" id="maPwdErr"></p>
+        </div>
+
+        <div class="ma-field">
+          <label>确认密码</label>
+          <input class="ma-input" id="maPwd2" type="password" placeholder="再次输入密码">
+          <p class="ma-err-msg" id="maPwd2Err"></p>
+        </div>
+
+        <div class="ma-field">
+          <label>图形验证码（点击图片刷新）</label>
+          <div class="ma-captcha-row">
+            <input class="ma-input" id="maCap" type="text" maxlength="4" placeholder="输入右侧字符">
+            <img class="ma-captcha-img" id="maCapImg" src="" alt="验证码" title="点击刷新">
+          </div>
+          <p class="ma-err-msg" id="maCapErr"></p>
+        </div>
+
+        <button class="ma-btn ma-btn-primary" type="submit" id="maSubmit">注册</button>
+        <p class="ma-form-foot">已有账号？<a href="/login.html">直接登录</a></p>
+      </form>
+    </main>
+
+    <footer class="ma-footer">bilibili 手机端仿制 · 三级项目 · maxinyuzi 24002120214</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

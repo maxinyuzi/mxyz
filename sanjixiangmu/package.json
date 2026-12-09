@@ -1,0 +1,15 @@
+{
+  "name": "bilibili-mobile-ma",
+  "version": "1.0.0",
+  "description": "《高级网页设计I》三级项目：哔哩哔哩手机端仿制（maxinyuzi 24002120214）",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "author": "maxinyuzi 24002120214",
+  "license": "ISC",
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "express": "^5.3.0"
+  }
+}

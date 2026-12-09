@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MXYZ 美食点评</title>
+<style>
+  :root {
+    --primary: #e8590c;
+    --primary-dark: #d9480f;
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --text: #2b2b2b;
+    --muted: #8b8b8b;
+    --star: #ffb700;
+    --radius: 14px;
+    --shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #ff8a3d);
+    color: #fff;
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+  header h1 { font-size: 26px; letter-spacing: 2px; }
+  header p { margin-top: 6px; font-size: 13px; opacity: .9; }
+  .toolbar {
+    max-width: 960px; margin: 18px auto 0; padding: 0 16px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  .search-box {
+    flex: 1; min-width: 220px; position: relative;
+  }
+  .search-box input {
+    width: 100%; padding: 10px 14px 10px 38px;
+    border: 1px solid #e5ddd0; border-radius: 999px;
+    font-size: 14px; outline: none; background: var(--card);
+  }
+  .search-box input:focus { border-color: var(--primary); }
+  .search-box::before {
+    content: "🔍"; position: absolute; left: 13px; top: 50%;
+    transform: translateY(-50%); font-size: 14px; opacity: .6;
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px auto 0; max-width: 960px; padding: 0 16px; }
+  .chip {
+    padding: 6px 14px; border-radius: 999px; font-size: 13px;
+    background: var(--card); border: 1px solid #e5ddd0; cursor: pointer;
+    transition: all .15s; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .grid {
+    max-width: 960px; margin: 18px auto 40px; padding: 0 16px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+  }
+  .card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px; cursor: pointer; transition: transform .15s, box-shadow .15s;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card h3 { font-size: 17px; }
+  .tag {
+    flex-shrink: 0; font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    background: #fff1e8; color: var(--primary-dark);
+  }
+  .stars { color: var(--star); font-size: 14px; letter-spacing: 1px; }
+  .stars .num { color: var(--text); font-weight: 600; margin-left: 4px; }
+  .card .desc {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card .meta { font-size: 13px; color: var(--muted); display: flex; gap: 14px; }
+  .card .meta b { color: var(--primary-dark); font-size: 15px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; grid-column: 1/-1; }
+  /* 弹窗 */
+  .modal-mask {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 30px 14px; overflow-y: auto; z-index: 10;
+  }
+  .modal-mask.open { display: flex; }
+  .modal {
+    background: var(--card); border-radius: var(--radius);
+    max-width: 640px; width: 100%; padding: 24px; position: relative;
+    animation: pop .2s ease;
+  }
+  @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .close-btn {
+    position: absolute; right: 16px; top: 14px; border: none; background: none;
+    font-size: 22px; color: var(--muted); cursor: pointer; line-height: 1;
+  }
+  .close-btn:hover { color: var(--text); }
+  .modal h2 { font-size: 20px; margin-bottom: 4px; }
+  .modal .addr { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .section-title {
+    font-size: 15px; font-weight: 600; margin: 18px 0 10px;
+    padding-left: 10px; border-left: 3px solid var(--primary);
+  }
+  .dish-item, .review-item {
+    padding: 10px 12px; border-radius: 10px; background: var(--bg); margin-bottom: 8px;
+  }
+  .dish-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .dish-name { font-size: 14px; font-weight: 500; }
+  .dish-name .spice { margin-left: 6px; font-size: 12px; }
+  .dish-price { color: var(--primary-dark); font-weight: 600; white-space: nowrap; }
+  .dish-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .review-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .review-head .who { font-weight: 600; }
+  .review-content { font-size: 13px; color: #555; margin-top: 5px; line-height: 1.6; }
+  .review-dish { font-size: 12px; color: var(--primary); margin-top: 3px; }
+  .loading { text-align: center; color: var(--muted); padding: 60px 0; }
+  .loading::after {
+    content: ""; display: block; width: 28px; height: 28px; margin: 12px auto 0;
+    border: 3px solid #f0e6d8; border-top-color: var(--primary);
+    border-radius: 50%; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-box { text-align: center; color: #c92a2a; padding: 40px 16px; font-size: 14px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px 0 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍜 MXYZ 美食点评</h1>
+  <p>发现身边的好味道 · 数据来自 Supabase</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-box">
+    <input id="search" type="text" placeholder="搜索餐厅名称或菜系...">
+  </div>
+</div>
+<div class="chips" id="chips"></div>
+
+<div class="grid" id="grid"><div class="loading">正在加载餐厅数据</div></div>
+
+<div class="modal-mask" id="mask">
+  <div class="modal">
+    <button class="close-btn" id="closeBtn" title="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>MXYZ 项目作业 · 前端匿名只读 · 写入仅限 service_role</footer>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://zgeuehfzbzwbxjydvbha.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_8WSpXvzpWQYPTChbZWDWow_pYRVdqFo';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let restaurants = [];
+  let activeCuisine = '全部';
+
+  const grid = document.getElementById('grid');
+  const chipsEl = document.getElementById('chips');
+  const searchEl = document.getElementById('search');
+  const mask = document.getElementById('mask');
+  const modalBody = document.getElementById('modalBody');
+
+  // 星级显示
+  function starsHtml(rating) {
+    const full = Math.round(Number(rating));
+    return '★'.repeat(full) + '☆'.repeat(5 - full) + `<span class="num">${Number(rating).toFixed(1)}</span>`;
+  }
+  function spiceHtml(level) {
+    return level > 0 ? `<span class="spice">${'🌶️'.repeat(level)}</span>` : '';
+  }
+
+  // 渲染菜系筛选
+  function renderChips() {
+    const cuisines = ['全部', ...new Set(restaurants.map(r => r.cuisine))];
+    chipsEl.innerHTML = cuisines.map(c =>
+      `<span class="chip ${c === activeCuisine ? 'active' : ''}" data-c="${c}">${c}</span>`
+    ).join('');
+  }
+
+  // 渲染餐厅卡片列表
+  function renderList() {
+    const kw = searchEl.value.trim().toLowerCase();
+    const list = restaurants.filter(r =>
+      (activeCuisine === '全部' || r.cuisine === activeCuisine) &&
+      (!kw || r.name.toLowerCase().includes(kw) || r.cuisine.toLowerCase().includes(kw))
+    );
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty">没有找到符合条件的餐厅 🤔</div>';
+      return;
+    }
+    grid.innerHTML = list.map(r => `
+      <div class="card" data-id="${r.id}">
+        <div class="card-top">
+          <h3>${r.name}</h3>
+          <span class="tag">${r.cuisine}</span>
+        </div>
+        <div class="stars">${starsHtml(r.rating)}</div>
+        <div class="desc">${r.description || ''}</div>
+        <div class="meta"><span>人均 <b>¥${Number(r.avg_price).toFixed(0)}</b></span><span>${r.address || ''}</span></div>
+      </div>
+    `).join('');
+  }
+
+  // 加载餐厅数据
+  async function loadRestaurants() {
+    grid.innerHTML = '<div class="loading">正在加载餐厅数据</div>';
+    const { data, error } = await sb.from('restaurants')
+      .select('*')
+      .order('rating', { ascending: false });
+    if (error) {
+      grid.innerHTML = `<div class="error-box">加载失败:${error.message}<br>请检查 Supabase 连接和 RLS 策略</div>`;
+      return;
+    }
+    restaurants = data || [];
+    renderChips();
+    renderList();
+  }
+
+  // 查看餐厅详情(菜品 + 评价)
+  async function openDetail(id) {
+    mask.classList.add('open');
+    modalBody.innerHTML = '<div class="loading">加载详情中</div>';
+    const [dishesRes, reviewsRes] = await Promise.all([
+      sb.from('dishes').select('*').eq('restaurant_id', id).order('price'),
+      sb.from('reviews').select('*, dishes(name)').eq('restaurant_id', id).order('created_at', { ascending: false })
+    ]);
+    const r = restaurants.find(x => x.id === id);
+    if (dishesRes.error || reviewsRes.error) {
+      modalBody.innerHTML = `<div class="error-box">详情加载失败:${(dishesRes.error || reviewsRes.error).message}</div>`;
+      return;
+    }
+    const dishes = dishesRes.data || [];
+    const reviews = reviewsRes.data || [];
+    modalBody.innerHTML = `
+      <h2>${r.name}</h2>
+      <div class="addr">📍 ${r.address || '暂无地址'} · 菜系:${r.cuisine} · 人均 ¥${Number(r.avg_price).toFixed(0)}</div>
+      <div class="stars">${starsHtml(r.rating)}</div>
+      <div class="section-title">菜单(${dishes.length})</div>
+      ${dishes.map(d => `
+        <div class="dish-item">
+          <div>
+            <div class="dish-name">${d.name}${spiceHtml(d.spicy_level)}</div>
+            <div class="dish-desc">${d.description || ''}</div>
+          </div>
+          <div class="dish-price">¥${Number(d.price).toFixed(2)}</div>
+        </div>
+      `).join('') || '<div class="empty">暂无菜品</div>'}
+      <div class="section-title">食客评价(${reviews.length})</div>
+      ${reviews.map(v => `
+        <div class="review-item">
+          <div class="review-head">
+            <span class="who">${v.reviewer}</span>
+            <span class="stars">${'★'.repeat(v.rating)}${'☆'.repeat(5 - v.rating)}</span>
+          </div>
+          <div class="review-content">${v.content || ''}</div>
+          ${v.dishes ? `<div class="review-dish">点评菜品:${v.dishes.name}</div>` : ''}
+        </div>
+      `).join('') || '<div class="empty">暂无评价,快来当第一个食客吧</div>'}
+    `;
+  }
+
+  // 事件绑定
+  chipsEl.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    activeCuisine = chip.dataset.c;
+    renderChips();
+    renderList();
+  });
+  searchEl.addEventListener('input', renderList);
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (card) openDetail(card.dataset.id);
+  });
+  document.getElementById('closeBtn').addEventListener('click', () => mask.classList.remove('open'));
+  mask.addEventListener('click', e => { if (e.target === mask) mask.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') mask.classList.remove('open'); });
+
+  loadRestaurants();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  profile.html — 个人中心（我的）：用户信息、收藏（本地存储）、后台入口、退出登录
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>个人中心 - 哔哩哔哩 (゜-゜)つロ 干杯~ | maxinyuzi</title>
+  <link rel="stylesheet" href="css/maxinyuzi.css">
+  <link rel="stylesheet" href="fonts/maicon.css">
+</head>
+<body>
+  <div class="ma-app">
+    <header class="ma-header">
+      <i class="maicon maicon-back"></i>
+      <h1 class="ma-header-title">我的</h1>
+      <span class="ma-header-side"></span>
+    </header>
+
+    <main class="ma-main">
+      <!-- 用户信息面板 -->
+      <section class="ma-user-panel">
+        <div class="ma-user-row">
+          <img class="ma-avatar" id="maAvatar" src="" alt="头像">
+          <div>
+            <p class="ma-user-name" id="maUserName">未登录</p>
+            <p class="ma-user-sign" id="maUserSign">点击登录后查看个人信息</p>
+          </div>
+        </div>
+        <div class="ma-user-stats">
+          <div><b id="maFavCount">0</b><span>收藏</span></div>
+          <div><b id="maHistoryCount">0</b><span>历史</span></div>
+          <div><b>0</b><span>粉丝</span></div>
+        </div>
+      </section>
+
+      <!-- 收藏列表（本地存储读取） -->
+      <section id="maFavSection" style="display:none">
+        <h3 class="ma-sec-title">我的收藏</h3>
+        <div class="ma-vlist" id="maFavList" style="padding-top:0"></div>
+      </section>
+
+      <!-- 功能菜单 -->
+      <nav class="ma-menu">
+        <a class="ma-menu-item" href="/rank.html"><i class="maicon maicon-fire"></i><span>排行榜</span><span class="ma-arrow">›</span></a>
+        <a class="ma-menu-item" href="/list.html"><i class="maicon maicon-tv"></i><span>分区浏览</span><span class="ma-arrow">›</span></a>
+        <a class="ma-menu-item" id="maAdminEntry" href="/admin/admin.html" style="display:none"><i class="maicon maicon-more"></i><span>后台管理</span><span class="ma-arrow">›</span></a>
+        <a class="ma-menu-item" href="/index.html"><i class="maicon maicon-home"></i><span>回到首页</span><span class="ma-arrow">›</span></a>
+      </nav>
+
+      <button class="ma-btn ma-logout-btn" id="maLogoutBtn">退出登录</button>
+    </main>
+
+    <nav class="ma-tabbar"></nav>
+    <div class="ma-backtop"><i class="maicon maicon-back" style="transform:rotate(90deg)"></i></div>
+    <footer class="ma-footer">bilibili 手机端仿制 · 三级项目 · maxinyuzi 24002120214</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

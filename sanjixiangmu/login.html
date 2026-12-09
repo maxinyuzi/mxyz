@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  login.html — 登录页：表单校验、登录接口、登录态保持（token 存 localStorage）
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>登录 - 哔哩哔哩 (゜-゜)つロ 干杯~ | maxinyuzi</title>
+  <link rel="stylesheet" href="css/maxinyuzi.css">
+  <link rel="stylesheet" href="fonts/maicon.css">
+</head>
+<body>
+  <div class="ma-app">
+    <header class="ma-header">
+      <i class="maicon maicon-back"></i>
+      <h1 class="ma-header-title">登录</h1>
+      <span class="ma-header-side"></span>
+    </header>
+
+    <main class="ma-main">
+      <form class="ma-form" id="maLoginForm" novalidate>
+        <p class="ma-form-title">登录 bilibili</p>
+        <p class="ma-form-sub">咦？似乎在等一个登录的身影~</p>
+
+        <div class="ma-field">
+          <label>用户名</label>
+          <input class="ma-input" id="maName" type="text" placeholder="4-16位，字母开头" autocomplete="username">
+          <p class="ma-err-msg" id="maNameErr"></p>
+        </div>
+
+        <div class="ma-field">
+          <label>密码</label>
+          <input class="ma-input" id="maPwd" type="password" placeholder="6-20位密码" autocomplete="current-password">
+          <p class="ma-err-msg" id="maPwdErr"></p>
+        </div>
+
+        <button class="ma-btn ma-btn-primary" type="submit" id="maSubmit">登录</button>
+        <p class="ma-form-foot">还没有账号？<a href="/register.html">点我注册</a></p>
+      </form>
+    </main>
+
+    <footer class="ma-footer">bilibili 手机端仿制 · 三级项目 · maxinyuzi 24002120214</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

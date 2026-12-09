@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  index.html — 首页（一级页面）：轮播、分区选项卡、推荐视频流
+  姓名（拼音）：maxinyuzi  学号：24002120214  时间：2026-12-04
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>首页 - 哔哩哔哩 (゜-゜)つロ 干杯~ | maxinyuzi</title>
+  <link rel="stylesheet" href="css/maxinyuzi.css">
+  <link rel="stylesheet" href="fonts/maicon.css">
+</head>
+<body>
+  <div class="ma-app">
+    <!-- 页头 -->
+    <header class="ma-header">
+      <span class="ma-logo">bilibili</span>
+      <a class="ma-searchbar" href="/search.html">
+        <i class="maicon maicon-search"></i>
+        <span>搜索视频、UP主</span>
+      </a>
+      <a class="ma-header-side" href="/profile.html"><i class="maicon maicon-user"></i></a>
+    </header>
+
+    <!-- 主体 -->
+    <main class="ma-main">
+      <!-- 轮播图（JS效果1：自动播放 + 指示点 + 手势滑动） -->
+      <section class="ma-banner">
+        <div class="ma-banner-list" id="maBannerList"></div>
+        <div class="ma-dots" id="maDots"></div>
+      </section>
+
+      <!-- 分区选项卡（JS效果2：tab切换） -->
+      <nav class="ma-tabs" id="maTabs"></nav>
+
+      <!-- 视频卡片流（数据驱动渲染） -->
+      <section class="ma-grid" id="maGrid"></section>
+      <button class="ma-more-btn" id="maMoreBtn">加载更多</button>
+      <div class="ma-loading" id="maLoading" style="display:none"><i></i></div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="ma-tabbar"></nav>
+    <!-- 返回顶部（JS效果4：滚动监听） -->
+    <div class="ma-backtop"><i class="maicon maicon-back" style="transform:rotate(90deg)"></i></div>
+
+    <footer class="ma-footer">bilibili 手机端仿制 · 三级项目 · maxinyuzi 24002120214</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
