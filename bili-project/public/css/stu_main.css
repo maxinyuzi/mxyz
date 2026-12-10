@@ -172,7 +172,7 @@ button { cursor: pointer; }
 .stu-detail-title { font-size: 17px; line-height: 1.4; margin: 14px 0 8px; }
 .stu-detail-meta { color: var(--stu-sub); display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 11px; }
 .stu-detail-meta .icon { width: 14px; height: 14px; }
-.stu-detail-desc { margin-top: 12px; padding: 12px; border-radius: 10px; background: #fff; font-size: 13px; }
+.stu-detail-desc { margin-top: 12px; padding: 12px; border-radius: 10px; background: #fff; border: 1px solid var(--stu-line); font-size: 13px; }
 .stu-detail-desc p { margin: 0; }
 .stu-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .stu-tag { background: #f1f2f3; border-radius: 12px; padding: 2px 10px; color: #61666d; font-size: 11px; }

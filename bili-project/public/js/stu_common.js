@@ -7,12 +7,12 @@ const stuTokenKey = 'stu_token';
 /* ---------- 手机端外壳 ---------- */
 const stuPageMap = {
   index: { title: '', tab: 'home', logo: true, search: true },
-  list: { title: '视频', tab: 'home', back: true, search: true },
+  list: { title: '视频', tab: 'dynamic', back: true, search: true },
   detail: { title: '视频详情', tab: 'home', back: true },
   login: { title: '登录', tab: 'mine', back: true },
   register: { title: '注册', tab: 'mine', back: true },
   profile: { title: '我的', tab: 'mine', back: true },
-  search: { title: '搜索', tab: 'home', back: true, search: true },
+  search: { title: '搜索', tab: 'message', back: true, search: true },
   about: { title: '关于本站', tab: 'mine', back: true },
   admin: { title: '管理后台', tab: 'mine', back: true }
 };
