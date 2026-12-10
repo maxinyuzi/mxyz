@@ -9,14 +9,19 @@ async function stuLoadDetail() {
   document.title = stuDetail.title + ' - 哔哩哔哩仿站';
   document.getElementById('stuPlayerCaption').textContent = stuDetail.title;
   document.getElementById('stuDetailTitle').textContent = stuDetail.title;
+  stuDetail.danmaku = Math.round((stuDetail.views || 0) * 0.08);
+  document.getElementById('stuUpRow').innerHTML = `
+    <img class="stu-up-avatar" src="/assets/avatar.svg" alt="头像">
+    <div class="stu-up-info"><b>${stuEscape(stuDetail.author)}</b><span>${stuFormatNum(stuDetail.views)} 粉丝 · ${stuEscape(stuDetail.category_name)}区UP主</span></div>
+    <button class="stu-follow-btn" id="stuFollowBtn">+ 关注</button>`;
   document.getElementById('stuDetailMeta').innerHTML = `
-    <span><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg> ${stuFormatNum(stuDetail.views)} 播放</span>
-    <span><svg class="icon"><use href="/assets/icons.svg#i-heart"></use></svg> ${stuFormatNum(stuDetail.likes)} 点赞</span>
-    <span>UP主：${stuEscape(stuDetail.author)}</span>
-    <span>${stuEscape(stuDetail.category_name)} · ${stuDetail.created_at}</span>`;
+    <span>${stuFormatNum(stuDetail.views)} 播放 · ${stuFormatNum(stuDetail.danmaku)} 弹幕 · ${stuEscape(stuDetail.created_at)}</span>`;
   document.getElementById('stuDetailDesc').textContent = stuDetail.description || '这个 UP 主还没有填写简介。';
   document.getElementById('stuDetailTags').innerHTML = stuDetail.tags.split(',').filter(Boolean).map(t => `<span class="stu-tag"># ${stuEscape(t.trim())}</span>`).join('');
   document.getElementById('stuLikeCount').textContent = stuFormatNum(stuDetail.likes);
+  document.getElementById('stuCoinCount').textContent = stuFormatNum(Math.round((stuDetail.views || 0) * 0.05));
+  document.getElementById('stuFavCount').textContent = stuFormatNum(Math.round((stuDetail.views || 0) * 0.03));
+  document.getElementById('stuShareCount').textContent = stuFormatNum(Math.round((stuDetail.views || 0) * 0.02));
   document.getElementById('stuRelated').innerHTML = res.data.related.map(v => `<a class="stu-video-card" href="/detail.html?id=${v.id}">
       <div class="stu-cover"><img src="${stuEscape(v.cover)}" alt="封面"><span class="stu-duration">${stuEscape(v.duration)}</span></div>
       <div class="stu-video-info"><div class="stu-video-title">${stuEscape(v.title)}</div>
@@ -38,11 +43,27 @@ document.addEventListener('DOMContentLoaded', async () => {
   await stuLoadDetail();
   await stuLoadComments();
 
-  document.getElementById('stuLikeBtn').onclick = () => {
-    stuDetail.likes += 1;
+  let stuLiked = false;
+  document.getElementById('stuLikeBtn').onclick = function () {
+    stuLiked = !stuLiked;
+    stuDetail.likes += stuLiked ? 1 : -1;
+    this.classList.toggle('active', stuLiked);
     document.getElementById('stuLikeCount').textContent = stuFormatNum(stuDetail.likes);
-    stuToast('点赞成功！');
+    stuToast(stuLiked ? '点赞成功！' : '已取消点赞');
   };
+
+  document.getElementById('stuCoinBtn').onclick = function () {
+    this.classList.add('active');
+    stuToast('投币成功！感谢对UP主的支持');
+  };
+
+  document.getElementById('stuFollowBtn').onclick = function () {
+    const followed = this.classList.toggle('active');
+    this.textContent = followed ? '已关注' : '+ 关注';
+    stuToast(followed ? '关注成功！' : '已取消关注');
+  };
+
+  document.getElementById('stuShareBtn').onclick = () => stuToast('转发成功！快分享给好朋友吧');
 
   document.getElementById('stuFavBtn').onclick = async () => {
     if (!localStorage.getItem('stu_token')) { stuToast('请先登录再收藏', false); setTimeout(() => location.href = '/login.html', 800); return; }

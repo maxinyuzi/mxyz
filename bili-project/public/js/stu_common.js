@@ -48,8 +48,8 @@ function stuBuildShell() {
     center = `<div class="stu-search"><svg class="icon"><use href="/assets/icons.svg#i-search"></use></svg><input id="stuSearchInput" placeholder="搜索视频、番剧、UP主或活动" value="${stuEscape(kw)}" aria-label="搜索"></div>`;
   } else if (!cfg.logo) center = `<span class="stu-appbar-title">${stuEscape(cfg.title)}</span>`;
   const right = cfg.logo
-    ? `<a class="stu-appbar-icon" href="/list.html" aria-label="游戏"><svg class="icon"><use href="/assets/icons.svg#i-gamepad"></use></svg></a>
-       <a class="stu-appbar-icon stu-msg" href="/search.html" aria-label="消息"><svg class="icon"><use href="/assets/icons.svg#i-msg"></use></svg></a>`
+    ? `<a class="stu-appbar-icon" href="/list.html" aria-label="游戏"><svg class="icon"><use href="/assets/icons.svg#i-gamepad-l"></use></svg></a>
+       <a class="stu-appbar-icon stu-msg" href="/search.html" aria-label="消息"><svg class="icon"><use href="/assets/icons.svg#i-msg-l"></use></svg><i class="stu-badge"></i></a>`
     : `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的">
        <img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
   bar.innerHTML = left + center + right;
@@ -58,11 +58,11 @@ function stuBuildShell() {
   const tabs = document.createElement('nav');
   tabs.className = 'stu-tabbar';
   tabs.innerHTML = `
-    <a href="/index.html" data-tab="home"><svg class="icon"><use href="/assets/icons.svg#i-home"></use></svg><span>首页</span></a>
-    <a href="/list.html" data-tab="dynamic"><svg class="icon"><use href="/assets/icons.svg#i-tv"></use></svg><span>动态</span></a>
+    <a href="/index.html" data-tab="home"><svg class="icon"><use href="/assets/icons.svg#i-home-l"></use></svg><span>首页</span></a>
+    <a href="/list.html" data-tab="dynamic"><svg class="icon"><use href="/assets/icons.svg#i-tv-l"></use></svg><span>动态</span></a>
     <a href="/about.html" class="stu-tabbar-plus" data-tab="plus"><span class="stu-plus-circle">＋</span><span>发布</span></a>
-    <a href="/search.html" data-tab="message"><svg class="icon"><use href="/assets/icons.svg#i-bell"></use></svg><span>消息</span></a>
-    <a href="/profile.html" data-tab="mine"><svg class="icon"><use href="/assets/icons.svg#i-user"></use></svg><span>我的</span></a>`;
+    <a href="/search.html" data-tab="message"><svg class="icon"><use href="/assets/icons.svg#i-msg-l"></use></svg><span>消息</span></a>
+    <a href="/profile.html" data-tab="mine"><svg class="icon"><use href="/assets/icons.svg#i-user-l"></use></svg><span>我的</span></a>`;
   document.body.appendChild(tabs);
   tabs.querySelector(`[data-tab="${cfg.tab}"]`)?.classList.add('active');
 
@@ -103,7 +103,7 @@ function stuFormatNum(n) {
 function stuCardHtml(v) {
   return `<a class="stu-video-card" href="/detail.html?id=${v.id}">
     <div class="stu-cover"><img src="${stuEscape(v.cover)}" alt="封面" loading="lazy">
-      <span class="stu-cover-stats"><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg>${stuFormatNum(v.views)}<i class="stu-stat-gap"></i><svg class="icon"><use href="/assets/icons.svg#i-heart"></use></svg>${stuFormatNum(v.likes)}</span>
+      <span class="stu-cover-stats"><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg>${stuFormatNum(v.views)}<i class="stu-stat-gap"></i><svg class="icon"><use href="/assets/icons.svg#i-danmaku-l"></use></svg>${stuFormatNum(Math.round((v.views || 0) * 0.08))}</span>
       <span class="stu-duration">${stuEscape(v.duration)}</span></div>
     <div class="stu-video-info"><div class="stu-video-title">${stuEscape(v.title)}</div>
       <div class="stu-video-meta"><span>${stuEscape(v.author)}</span></div>
@@ -133,7 +133,7 @@ function stuToast(msg, ok = true) {
     box.style.cssText = 'position:fixed;left:50%;top:88px;transform:translateX(-50%);z-index:999;padding:9px 16px;border-radius:20px;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.15);transition:opacity .3s;font-size:13px;white-space:nowrap;max-width:90%';
     document.body.appendChild(box);
   }
-  box.style.background = ok ? '#00aeec' : '#f04646';
+  box.style.background = ok ? 'rgba(18,18,18,.85)' : 'rgba(244,63,63,.92)';
   box.textContent = msg;
   box.style.opacity = '1';
   clearTimeout(stuToast.timer);

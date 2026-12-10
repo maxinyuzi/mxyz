@@ -16,14 +16,17 @@
         <div class="stu-player-caption" id="stuPlayerCaption"></div>
       </div>
       <h1 class="stu-detail-title" id="stuDetailTitle"></h1>
+      <div class="stu-up-row" id="stuUpRow"></div>
       <div class="stu-detail-meta" id="stuDetailMeta"></div>
+      <div class="stu-action-bar">
+        <button class="stu-action" id="stuLikeBtn"><svg class="icon"><use href="/assets/icons.svg#i-heart-l"></use></svg><span>点赞 <b id="stuLikeCount">0</b></span></button>
+        <button class="stu-action" id="stuCoinBtn"><svg class="icon"><use href="/assets/icons.svg#i-coin-l"></use></svg><span>投币 <b id="stuCoinCount">0</b></span></button>
+        <button class="stu-action" id="stuFavBtn"><svg class="icon"><use href="/assets/icons.svg#i-star-l"></use></svg><span>收藏 <b id="stuFavCount">0</b></span></button>
+        <button class="stu-action" id="stuShareBtn"><svg class="icon"><use href="/assets/icons.svg#i-share-l"></use></svg><span>转发 <b id="stuShareCount">0</b></span></button>
+      </div>
       <div class="stu-detail-desc">
         <p id="stuDetailDesc"></p>
         <div class="stu-tags" id="stuDetailTags"></div>
-        <div style="margin-top:12px;display:flex;gap:8px">
-          <button class="stu-btn" id="stuLikeBtn"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-heart"></use></svg> 点赞 <span id="stuLikeCount">0</span></button>
-          <button class="stu-btn stu-btn-ghost" id="stuFavBtn"><svg class="icon" style="width:15px;height:15px"><use href="/assets/icons.svg#i-star"></use></svg> 收藏</button>
-        </div>
       </div>
       <div class="stu-card" style="margin-top:12px;padding:12px">
         <h2 style="font-size:15px;margin:0 0 8px">评论 <span id="stuCommentCount" style="color:var(--stu-sub);font-size:12px"></span></h2>
