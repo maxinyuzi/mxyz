@@ -48,8 +48,8 @@ function stuBuildShell() {
     center = `<div class="stu-search"><svg class="icon"><use href="/assets/icons.svg#i-search"></use></svg><input id="stuSearchInput" placeholder="搜索视频、番剧、UP主或活动" value="${stuEscape(kw)}" aria-label="搜索"></div>`;
   } else if (!cfg.logo) center = `<span class="stu-appbar-title">${stuEscape(cfg.title)}</span>`;
   const right = cfg.logo
-    ? `<a class="stu-appbar-icon" href="/list.html" aria-label="游戏"><svg class="icon"><use href="/assets/icons.svg#i-gamepad-l"></use></svg></a>
-       <a class="stu-appbar-icon stu-msg" href="/search.html" aria-label="消息"><svg class="icon"><use href="/assets/icons.svg#i-msg-l"></use></svg><i class="stu-badge"></i></a>`
+    ? `<a class="stu-appbar-icon" style="position:relative" href="/list.html" aria-label="游戏"><svg class="icon"><use href="/assets/icons.svg#i-gamepad-l"></use></svg><i class="stu-badge"></i></a>
+       <a class="stu-appbar-icon" style="position:relative" href="/search.html" aria-label="消息"><svg class="icon"><use href="/assets/icons.svg#i-msg-l"></use></svg><i class="stu-badge"></i></a>`
     : `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的">
        <img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
   bar.innerHTML = left + center + right;
@@ -59,10 +59,10 @@ function stuBuildShell() {
   tabs.className = 'stu-tabbar';
   tabs.innerHTML = `
     <a href="/index.html" data-tab="home"><svg class="icon"><use href="/assets/icons.svg#i-home-l"></use></svg><span>首页</span></a>
-    <a href="/list.html" data-tab="dynamic"><svg class="icon"><use href="/assets/icons.svg#i-tv-l"></use></svg><span>动态</span></a>
-    <a href="/about.html" class="stu-tabbar-plus" data-tab="plus"><span class="stu-plus-circle">＋</span><span>发布</span></a>
-    <a href="/search.html" data-tab="message"><svg class="icon"><use href="/assets/icons.svg#i-msg-l"></use></svg><span>消息</span></a>
-    <a href="/profile.html" data-tab="mine"><svg class="icon"><use href="/assets/icons.svg#i-user-l"></use></svg><span>我的</span></a>`;
+    <a href="/list.html" data-tab="dynamic"><svg class="icon"><use href="/assets/icons.svg#i-fan-l"></use></svg><span>关注</span></a>
+    <a href="/about.html" class="stu-tabbar-plus" data-tab="plus" aria-label="发布"><span class="stu-plus-circle">＋</span></a>
+    <a href="/search.html" data-tab="message"><svg class="icon"><use href="/assets/icons.svg#i-bag-l"></use></svg><span>会员购</span></a>
+    <a href="/profile.html" data-tab="mine"><svg class="icon"><use href="/assets/icons.svg#i-tv-l"></use></svg><span>我的</span></a>`;
   document.body.appendChild(tabs);
   tabs.querySelector(`[data-tab="${cfg.tab}"]`)?.classList.add('active');
 

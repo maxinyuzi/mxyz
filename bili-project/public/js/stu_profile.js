@@ -1,6 +1,15 @@
-/** stu_profile.js — 个人中心：鉴权拦截、收藏列表 */
+/** stu_profile.js — 个人中心：鉴权拦截（真 App 登录牌）、收藏列表 */
 document.addEventListener('DOMContentLoaded', async () => {
-  if (!localStorage.getItem('stu_token')) { stuToast('请先登录', false); setTimeout(() => location.href = '/login.html', 700); return; }
+  if (!localStorage.getItem('stu_token')) {
+    // 未登录：真 App 式登录引导牌（保留拦截，不展示任何用户数据）
+    document.getElementById('stuProfileBody').innerHTML = `
+      <div class="stu-login-promo">
+        <h2>登录即可体验完整功能</h2>
+        <a class="stu-promo-btn" href="/login.html">手机号登录 / 注册</a>
+        <a class="stu-promo-link" href="/login.html">账号密码登录 ›</a>
+      </div>`;
+    return;
+  }
   const res = await stuApi('/api/user/profile');
   if (res.code === 401) { localStorage.removeItem('stu_token'); localStorage.removeItem('stu_user'); location.href = '/login.html'; return; }
   const { user, favorites } = res.data;

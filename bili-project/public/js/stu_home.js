@@ -38,8 +38,9 @@ function stuInitBanner() {
 async function stuLoadCats() {
   const res = await stuApi('/api/category/list');
   const box = document.getElementById('stuCats');
-  // 真 App 频道条：推荐（页内默认）+ 各分区（跳转分类页）+ 右侧展开图标
+  // 真 App 频道条：直播 + 推荐（页内默认）+ 各分区（跳转分类页）+ 右侧展开图标
   box.innerHTML =
+    `<a class="stu-cat" href="/list.html">直播</a>` +
     `<a class="stu-cat active" href="/index.html">推荐</a>` +
     res.data.list.map(c => `<a class="stu-cat" href="/list.html?categoryId=${c.id}">${stuEscape(c.name)}</a>`).join('');
 }

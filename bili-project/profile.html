@@ -9,7 +9,13 @@
 </head>
 <body>
 <main class="stu-wrap">
-  <section class="stu-card stu-profile-head">
+  <div class="stu-profile-tools">
+    <svg class="icon"><use href="/assets/icons.svg#i-scan-l"></use></svg>
+    <svg class="icon"><use href="/assets/icons.svg#i-headset-l"></use></svg>
+    <svg class="icon"><use href="/assets/icons.svg#i-gear-l"></use></svg>
+  </div>
+  <div id="stuProfileBody">
+    <section class="stu-card stu-profile-head">
     <img id="stuProfileAvatar" src="/assets/avatar.svg" alt="头像">
     <div style="flex:1;min-width:0"><h1 id="stuProfileName">个人中心</h1><div id="stuProfileRole" style="color:var(--stu-sub);font-size:12px"></div>
       <div class="stu-stat-row"><div><b id="stuFavCount">0</b>收藏视频</div><div><b>7</b>关注分区</div><div><b>12</b>观看历史</div></div>

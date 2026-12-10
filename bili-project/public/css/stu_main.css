@@ -288,6 +288,20 @@ table.stu-table img { width: 46px; height: 30px; object-fit: cover; border-radiu
 .stu-action.active { color: var(--stu-pink); }
 .stu-detail-meta span { display: block; font-size: 11px; color: var(--stu-sub); }
 
+/* ---------- 对齐真 App：白底描边搜索框 / 圆形发布键 / 频道≡ / 我的页 ---------- */
+.stu-search { background: #fff; border: 1px solid #e3e5e7; }
+.stu-tabbar-plus { padding-top: 0 !important; }
+.stu-tabbar-plus .stu-plus-circle {
+  width: 44px; height: 44px; border-radius: 50%; font-size: 26px;
+  background: var(--stu-pink); box-shadow: 0 4px 10px rgba(251, 114, 153, .35);
+}
+.stu-profile-tools { display: flex; justify-content: flex-end; gap: 20px; padding: 4px 2px 10px; }
+.stu-profile-tools .icon { width: 21px; height: 21px; color: #61666d; }
+.stu-login-promo { text-align: center; padding: 90px 20px 40px; }
+.stu-login-promo h2 { font-size: 20px; color: #18191c; margin: 0 0 30px; }
+.stu-promo-btn { display: block; background: var(--stu-pink); color: #fff; border-radius: 24px; padding: 13px; font-size: 16px; font-weight: 600; text-align: center; }
+.stu-promo-link { display: inline-block; margin-top: 18px; color: #61666d; font-size: 13px; }
+
 @media (min-width: 500px) {
   body { margin: 12px auto; min-height: calc(100vh - 24px); border-radius: 18px; overflow: hidden; }
   .stu-statusbar, .stu-appbar, .stu-tabbar { border-radius: 0; }
