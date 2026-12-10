@@ -41,7 +41,7 @@ function stuBuildShell() {
   bar.className = 'stu-appbar' + (cfg.logo ? ' stu-appbar--home' : '');
   let left = '';
   if (cfg.back) left = `<a class="stu-appbar-back" href="javascript:history.length>1?history.back():location.href='/index.html'" aria-label="返回">‹</a>`;
-  else if (cfg.logo) left = `<a class="stu-appbar-logo" href="/index.html" aria-label="哔哩哔哩首页"><svg class="icon"><use href="/assets/icons.svg#i-tvlogo"></use></svg></a>`;
+  else if (cfg.logo) left = `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的"><img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
   let center = '';
   if (cfg.search) {
     const kw = new URLSearchParams(location.search).get('kw') || '';
