@@ -368,3 +368,34 @@ table.stu-table img { width: 46px; height: 30px; object-fit: cover; border-radiu
   body { margin: 12px auto; min-height: calc(100vh - 24px); border-radius: 18px; overflow: hidden; }
   .stu-statusbar, .stu-appbar, .stu-tabbar { border-radius: 0; }
 }
+
+/* ---------- 后台管理（PC 端专属） ---------- */
+body.stu-admin-pc {
+  max-width: none; margin: 0; padding-top: 0; padding-bottom: 0;
+  min-height: 100vh; border-radius: 0; overflow: auto;
+  background: #f6f7f8; box-shadow: none;
+}
+.stu-admin-top { background: #fff; border-bottom: 1px solid var(--stu-line); box-shadow: var(--stu-shadow); position: sticky; top: 0; z-index: 100; }
+.stu-admin-top-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+.stu-admin-brand { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--stu-text); }
+.stu-admin-brand b { font-weight: 800; color: var(--stu-pink); }
+.stu-admin-divider { width: 1px; height: 16px; background: var(--stu-line); margin: 0 4px; }
+.stu-admin-top-actions { display: flex; gap: 14px; }
+.stu-admin-top-actions a { color: var(--stu-blue); font-size: 14px; padding: 6px 10px; border-radius: 8px; }
+.stu-admin-top-actions a:hover { background: #f1f2f3; }
+body.stu-admin-pc .stu-admin-layout { display: flex; align-items: flex-start; gap: 16px; max-width: 1400px; margin: 18px auto; padding: 0 24px; }
+body.stu-admin-pc .stu-admin-side { flex: 0 0 200px; position: sticky; top: 74px; padding: 10px; }
+body.stu-admin-pc .stu-admin-nav { flex-direction: column; gap: 6px; }
+body.stu-admin-pc .stu-admin-nav button { width: 100%; text-align: left; padding: 11px 14px; font-size: 14px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+body.stu-admin-pc .stu-admin-nav button.active { font-weight: 600; }
+body.stu-admin-pc .stu-admin-main { flex: 1; min-width: 0; padding: 20px 24px; min-height: 620px; }
+body.stu-admin-pc .stu-admin-toolbar h2 { font-size: 20px; }
+body.stu-admin-pc .stu-admin-toolbar input, body.stu-admin-pc .stu-admin-toolbar select { padding: 9px 12px; font-size: 14px; }
+body.stu-admin-pc .stu-admin-toolbar button { padding: 9px 16px; font-size: 14px; }
+body.stu-admin-pc table.stu-table { display: table; font-size: 13px; white-space: normal; }
+body.stu-admin-pc table.stu-table th, body.stu-admin-pc table.stu-table td { padding: 10px 10px; }
+body.stu-admin-pc table.stu-table img { width: 76px; height: 44px; }
+body.stu-admin-pc .stu-modal-mask { align-items: center; }
+body.stu-admin-pc .stu-modal { width: 560px; max-width: calc(100vw - 48px); border-radius: 12px; padding: 22px; }
+body.stu-admin-pc .stu-modal h3 { font-size: 18px; }
+body.stu-admin-pc .stu-footer { max-width: 1400px; margin: 0 auto; padding: 16px 24px; text-align: center; color: var(--stu-sub); }

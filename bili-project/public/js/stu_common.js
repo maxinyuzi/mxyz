@@ -27,6 +27,9 @@ function stuBuildShell() {
   const page = stuCurrentPage();
   const cfg = stuPageMap[page];
 
+  // 后台管理使用 PC 端专属布局，不注入手机外壳
+  if (page === 'admin') { document.body.classList.add('stu-admin-pc'); return; }
+
   const status = document.createElement('div');
   status.className = 'stu-statusbar';
   status.innerHTML = `<span>9:41</span><span class="stu-status-right">
