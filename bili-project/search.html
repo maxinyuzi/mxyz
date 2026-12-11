@@ -3,14 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>搜索 - 哔哩哔哩仿站</title>
+  <title>会员购 - 哔哩哔哩仿站</title>
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/css/stu_main.css">
 </head>
 <body>
 <main class="stu-wrap">
-  <div class="stu-section-title"><h2 id="stuSearchTitle">搜索结果</h2><span class="more" id="stuSearchTotal"></span></div>
+  <!-- 会员购功能图标行（真 App 规格：横向 6 个） -->
+  <div class="stu-mall-icons" id="stuMallIcons"></div>
+  <!-- 分类 chips -->
+  <div class="stu-mall-chips">
+    <span class="chip c1">手办雕像</span><span class="chip c2">漫展演出</span><span class="chip c3">盲盒抽赏</span><span class="chip c4">磁力</span><span class="chip all">⊞ 全部</span>
+  </div>
+  <!-- 品类速购卡 -->
+  <div class="stu-mall-cats">
+    <div class="cat c1"><b>市集转卖</b><span class="price">¥0.02</span><span class="sub">闲置好物</span></div>
+    <div class="cat c2"><b>碧蓝航线</b><span class="sub">6件新品</span></div>
+    <div class="cat c3"><b>原创</b><span class="sub">53件新品</span></div>
+    <div class="cat c4"><b>鸣潮</b><span class="sub">1件新品</span></div>
+  </div>
+  <!-- 新人券包（倒计时） -->
+  <div class="stu-mall-coupon">
+    <div class="txt"><b>¥27</b><span class="tag">新人券包</span><span class="cd">仅剩 <i id="stuCouponCd">12:24:30</i></span></div>
+    <button id="stuCouponBtn">立即领取</button>
+  </div>
+  <!-- 搜索历史（课程功能保留） -->
   <div class="stu-tabs" id="stuHistoryTabs"></div>
+  <!-- 商品化结果网格 -->
+  <div class="stu-section-title"><h2 id="stuSearchTitle">会员购 · 猜你喜欢</h2><span class="more" id="stuSearchTotal"></span></div>
   <div class="stu-grid" id="stuVideoGrid"></div>
   <div class="stu-pager" id="stuPager"></div>
 </main>

@@ -10,20 +10,45 @@
 <body>
 <main class="stu-wrap">
   <div class="stu-profile-tools">
+    <svg class="icon"><use href="/assets/icons.svg#i-tv-l"></use></svg>
     <svg class="icon"><use href="/assets/icons.svg#i-scan-l"></use></svg>
-    <svg class="icon"><use href="/assets/icons.svg#i-headset-l"></use></svg>
-    <svg class="icon"><use href="/assets/icons.svg#i-gear-l"></use></svg>
+    <svg class="icon"><use href="/assets/icons.svg#i-dress-l"></use></svg>
+    <svg class="icon"><use href="/assets/icons.svg#i-moon-l"></use></svg>
   </div>
   <div id="stuProfileBody">
-    <section class="stu-card stu-profile-head">
-    <img id="stuProfileAvatar" src="/assets/avatar.svg" alt="头像">
-    <div style="flex:1;min-width:0"><h1 id="stuProfileName">个人中心</h1><div id="stuProfileRole" style="color:var(--stu-sub);font-size:12px"></div>
-      <div class="stu-stat-row"><div><b id="stuFavCount">0</b>收藏视频</div><div><b>7</b>关注分区</div><div><b>12</b>观看历史</div></div>
+    <section class="stu-me-head">
+      <div class="stu-me-avatar"><img id="stuProfileAvatar" src="/assets/avatar.svg" alt="头像"><i><svg class="icon"><use href="/assets/icons.svg#i-cam-l"></use></svg></i></div>
+      <div class="stu-me-info">
+        <div class="stu-me-name"><b id="stuProfileName"><a href="/login.html">点击设定昵称 ›</a></b><svg class="icon"><use href="/assets/icons.svg#i-pencil-l"></use></svg><span class="stu-me-lv">LV0</span></div>
+        <span class="stu-me-vip">注册会员</span>
+        <div class="stu-me-coin">B币: 0　硬币: 0</div>
+      </div>
+      <a class="stu-me-space" href="/about.html">空间 ›</a>
+    </section>
+    <div class="stu-me-stats">
+      <div><b id="stuDynN">0</b><span>动态</span></div>
+      <div><b id="stuFollowN">0</b><span>关注</span></div>
+      <div><b id="stuFansN">0</b><span>粉丝</span></div>
     </div>
-    <button class="stu-btn stu-btn-ghost" id="stuLogoutBtn" style="font-size:11px;padding:6px 9px">退出</button>
-  </section>
-  <div class="stu-section-title"><h2>我的收藏</h2></div>
-  <div class="stu-grid" id="stuFavGrid"></div>
+    <div class="stu-me-banner">
+      <div class="txt"><b>💫 双十二狂欢盛典最后3天</b><span>仅需 198 元开下双年卡 ›</span></div>
+      <button id="stuVipBtn">会员中心</button>
+    </div>
+    <div class="stu-me-quick">
+      <a data-q="1">离线缓存</a><a data-q="1">历史记录</a><a href="#stuFavSec">我的收藏</a><a data-q="1">稍后再看</a>
+    </div>
+    <section class="stu-me-upcard">
+      <div class="info"><span class="tag">UP</span><b>发布你的第一个视频</b><p>银限定头像挂件，赢活动奖金</p></div>
+      <button id="stuPublishBtn">🚀 有奖发布</button>
+    </section>
+    <div class="stu-me-service">
+      <h3>我的服务</h3>
+      <div class="sgrid" id="stuServiceGrid"></div>
+    </div>
+    <div class="stu-section-title" id="stuFavSec"><h2>我的收藏</h2></div>
+    <div class="stu-grid" id="stuFavGrid"></div>
+    <a class="stu-me-logout" id="stuLogoutBtn" style="display:none">退出登录</a>
+  </div>
 </main>
 <footer class="stu-footer"><p>《高级网页设计I》三级项目 · 哔哩哔哩（手机端）模仿与制作</p></footer>
 <script src="/js/stu_common.js"></script>
