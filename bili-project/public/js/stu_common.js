@@ -75,16 +75,41 @@ function stuBuildShell() {
 }
 
 /* ---------- 接口工具 ---------- */
+/** 离线演示数据：静态托管（GitHub Pages）接口不可用时兜底渲染 */
+const STU_DEMO_VIDEOS = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
+  id: i,
+  title: ['【4K修复】仙逆第12集：王林踏入筑基期', '当古典乐遇上电子音乐：混音实验室 Vol.7', '10分钟看懂大模型是怎么"思考"的', '深夜食堂 EP.21：三分钟学会广式煲仔饭', '【黑神话】隐藏boss无伤速通全流程', '宅舞翻跳：恋爱循环 full ver.', '鬼灭之刃剧场版：无限城篇预告解析', '宇宙的尺度：从地球到可观测宇宙边界'][i - 1],
+  cover: `/assets/cover${i}.svg`, author: ['番剧搬运姬', '音乐实验室', '硬核科技君', '干饭小厨', '游戏速通王', '舞蹈区小仙女', '番剧解说员', '天文观察员'][i - 1],
+  views: 986421 * (9 - i), likes: 52100, duration: '24:15', created_at: '2026-12-04', category_name: ['番剧', '音乐', '知识', '美食', '游戏', '舞蹈', '番剧', '知识'][i - 1],
+}));
+
+function stuDemoResponse(path) {
+  const [p, qs] = path.split('?');
+  const q = new URLSearchParams(qs || '');
+  if (p === '/api/video/detail')
+    return { code: 0, data: STU_DEMO_VIDEOS[(Number(q.get('id')) || 1) % STU_DEMO_VIDEOS.length] };
+  if (p === '/api/user/profile')
+    return { code: 0, data: { user: { nickname: '演示用户', username: 'demo', avatar: '/assets/avatar.svg', role: 'user' }, favorites: STU_DEMO_VIDEOS.slice(0, 4) } };
+  if (p.startsWith('/api/video/'))
+    return { code: 0, data: { list: STU_DEMO_VIDEOS, total: STU_DEMO_VIDEOS.length, page: 1, size: 8 } };
+  return { code: 0, data: {} };
+}
+
 async function stuApi(path, options = {}) {
   const token = localStorage.getItem(stuTokenKey);
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(path, {
-    method: options.method || 'GET',
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined
-  });
-  return res.json();
+  try {
+    const res = await fetch(path, {
+      method: options.method || 'GET',
+      headers,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined
+    });
+    return await res.json();
+  } catch (err) {
+    // 静态托管无后端：返回内置演示数据，保证页面完整可看
+    return stuDemoResponse(path);
+  }
 }
 
 function stuGetUser() {
