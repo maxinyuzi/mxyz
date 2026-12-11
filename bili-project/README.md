@@ -18,7 +18,7 @@
 node server/app.js
 ```
 
-浏览器访问 `http://127.0.0.1:3000/index.html`。首次启动会自动创建 `server/data/stu_bili.db` 并写入种子数据。
+浏览器访问 `http://127.0.0.1:214/index.html`（也可输入 `http://127.0.0.1:0214/`，等效）。首次启动会自动创建 `server/data/stu_bili.db` 并写入种子数据。
 
 ## 目录结构
 
@@ -42,5 +42,7 @@ node server/app.js
 
 ## 发布
 
-- 在线访问：<https://bili-course-project.app.workbuddy.host/?sharecode=HEKENOH7F7>
-- 项目也可部署到任意支持 Node.js 22.5+ 的平台，启动命令 `node server/app.js`，端口由 `PORT` 环境变量指定，监听 `0.0.0.0`。
+- 在线访问（GitHub Pages 静态版，含离线兜底数据）：<https://maxinyuzi.github.io/mxyz/bili-project/index.html>
+  - 个人中心页：<https://maxinyuzi.github.io/mxyz/bili-project/profile.html>
+  - 源码仓库：<https://github.com/maxinyuzi/bili-project>
+- 完整版（含真实数据库接口）可部署到任意支持 Node.js 22.5+ 的平台，启动命令 `node server/app.js`，端口由 `PORT` 环境变量指定（默认 214），监听 `0.0.0.0`。
