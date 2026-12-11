@@ -5,7 +5,7 @@ let stuPage = 1;
 /** 商品化卡片：封面 + 标题 + 到手价（由 id 推算的演示价格） */
 function stuMallCard(v) {
   const price = ((v.id * 37 % 900 + 99) / 10).toFixed(1);
-  return `<a class="stu-video-card stu-mall-card" href="/detail.html?id=${v.id}">
+  return `<a class="stu-video-card stu-mall-card" href="./detail.html?id=${v.id}">
     <div class="stu-cover"><img src="${stuEscape(v.cover)}" alt="封面" loading="lazy"></div>
     <div class="stu-video-info"><div class="stu-video-title">${stuEscape(v.title)}</div>
       <div class="stu-mall-price">到手价 <b>¥${price}</b>/抽</div></div></a>`;
@@ -33,13 +33,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const icons = [['i-bag-l', '我的订单'], ['i-cart-l', '购物车'], ['i-ticket-l', '优惠券'], ['i-star-l', '商品收藏'], ['i-clock-l', '商品足迹'], ['i-user-l', '个人中心']];
   const iconBox = document.getElementById('stuMallIcons');
   iconBox.innerHTML = icons.map(([ic, name]) =>
-    `<a class="mitem"><svg class="icon"><use href="/assets/icons.svg#${ic}"></use></svg><span>${name}</span></a>`).join('');
+    `<a class="mitem"><svg class="icon"><use href="./public/assets/icons.svg#${ic}"></use></svg><span>${name}</span></a>`).join('');
   iconBox.querySelectorAll('.mitem').forEach(a => a.onclick = () => stuToast('演示功能，敬请期待'));
 
   // 分类 chips（演示交互：全部刷新，其余提示）
   document.querySelectorAll('.stu-mall-chips .chip').forEach(c => c.onclick = () => {
     stuToast(c.classList.contains('all') ? '已切换到全部商品' : '该分类下暂无商品');
-    if (c.classList.contains('all') && stuKw) location.href = '/search.html';
+    if (c.classList.contains('all') && stuKw) location.href = './search.html';
   });
 
   // 新人券包倒计时（JS 效果：每秒递减）
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   box.innerHTML = history.length
     ? '搜索历史：' + history.map(k => `<button class="stu-tab" data-kw="${stuEscape(k)}">${stuEscape(k)}</button>`).join('')
     : '<span style="color:var(--stu-sub)">暂无搜索历史</span>';
-  box.querySelectorAll('button[data-kw]').forEach(b => b.onclick = () => location.href = `/search.html?kw=${encodeURIComponent(b.dataset.kw)}`);
+  box.querySelectorAll('button[data-kw]').forEach(b => b.onclick = () => location.href = `./search.html?kw=${encodeURIComponent(b.dataset.kw)}`);
   document.getElementById('stuSearchInput').value = stuKw;
   await stuLoadResult();
 });

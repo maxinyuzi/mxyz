@@ -11,7 +11,7 @@ async function stuLoadDetail() {
   document.getElementById('stuDetailTitle').textContent = stuDetail.title;
   stuDetail.danmaku = Math.round((stuDetail.views || 0) * 0.08);
   document.getElementById('stuUpRow').innerHTML = `
-    <img class="stu-up-avatar" src="/assets/avatar.svg" alt="头像">
+    <img class="stu-up-avatar" src="./public/assets/avatar.svg" alt="头像">
     <div class="stu-up-info"><b>${stuEscape(stuDetail.author)}</b><span>${stuFormatNum(stuDetail.views)} 粉丝 · ${stuEscape(stuDetail.category_name)}区UP主</span></div>
     <button class="stu-follow-btn" id="stuFollowBtn">+ 关注</button>`;
   document.getElementById('stuDetailMeta').innerHTML = `
@@ -22,7 +22,7 @@ async function stuLoadDetail() {
   document.getElementById('stuCoinCount').textContent = stuFormatNum(Math.round((stuDetail.views || 0) * 0.05));
   document.getElementById('stuFavCount').textContent = stuFormatNum(Math.round((stuDetail.views || 0) * 0.03));
   document.getElementById('stuShareCount').textContent = stuFormatNum(Math.round((stuDetail.views || 0) * 0.02));
-  document.getElementById('stuRelated').innerHTML = res.data.related.map(v => `<a class="stu-video-card" href="/detail.html?id=${v.id}">
+  document.getElementById('stuRelated').innerHTML = res.data.related.map(v => `<a class="stu-video-card" href="./detail.html?id=${v.id}">
       <div class="stu-cover"><img src="${stuEscape(v.cover)}" alt="封面"><span class="stu-duration">${stuEscape(v.duration)}</span></div>
       <div class="stu-video-info"><div class="stu-video-title">${stuEscape(v.title)}</div>
       <div class="stu-video-meta"><span>${stuEscape(v.author)}</span><span>${stuFormatNum(v.views)} 播放</span></div></div></a>`).join('');
@@ -33,7 +33,7 @@ async function stuLoadComments() {
   const list = res.data.list;
   document.getElementById('stuCommentCount').textContent = `(${list.length})`;
   document.getElementById('stuCommentList').innerHTML = list.length
-    ? list.map(c => `<div class="stu-comment-item"><img src="${stuEscape(c.avatar || '/assets/avatar.svg')}" alt="头像">
+    ? list.map(c => `<div class="stu-comment-item"><img src="${stuEscape(c.avatar || './public/assets/avatar.svg')}" alt="头像">
         <div><strong>${stuEscape(c.nickname)}</strong><div>${stuEscape(c.content)}</div>
         <div style="color:var(--stu-sub);font-size:12px">${stuEscape(c.created_at)}</div></div></div>`).join('')
     : '<div class="stu-empty">还没有评论，快来抢沙发吧～</div>';
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('stuShareBtn').onclick = () => stuToast('转发成功！快分享给好朋友吧');
 
   document.getElementById('stuFavBtn').onclick = async () => {
-    if (!localStorage.getItem('stu_token')) { stuToast('请先登录再收藏', false); setTimeout(() => location.href = '/login.html', 800); return; }
+    if (!localStorage.getItem('stu_token')) { stuToast('请先登录再收藏', false); setTimeout(() => location.href = './login.html', 800); return; }
     const res = await stuApi('/api/user/favorite', { method: 'POST', body: { videoId: stuVideoId } });
     stuToast(res.data.favorited ? '已加入收藏' : '已取消收藏', res.code === 0);
   };

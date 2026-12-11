@@ -8,8 +8,8 @@ async function stuLoadCats() {
   const res = await stuApi('/api/category/list');
   const cats = res.data.list;
   const box = document.getElementById('stuCats');
-  box.innerHTML = `<a class="stu-cat ${stuCategoryId === 0 ? 'active' : ''}" href="/list.html">全部</a>` +
-    cats.map(c => `<a class="stu-cat ${stuCategoryId === c.id ? 'active' : ''}" href="/list.html?categoryId=${c.id}">${stuEscape(c.name)}</a>`).join('');
+  box.innerHTML = `<a class="stu-cat ${stuCategoryId === 0 ? 'active' : ''}" href="./list.html">全部</a>` +
+    cats.map(c => `<a class="stu-cat ${stuCategoryId === c.id ? 'active' : ''}" href="./list.html?categoryId=${c.id}">${stuEscape(c.name)}</a>`).join('');
   const cur = cats.find(c => c.id === stuCategoryId);
   document.getElementById('stuListTitle').textContent = cur ? cur.name : '全部视频';
 }

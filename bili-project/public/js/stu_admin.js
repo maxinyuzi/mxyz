@@ -27,9 +27,9 @@ let stuEntityPage = 1;
 let stuEditing = null;
 
 async function stuGuard() {
-  if (!localStorage.getItem('stu_token')) { stuToast('请先以管理员身份登录', false); setTimeout(() => location.href = '/login.html', 700); return false; }
+  if (!localStorage.getItem('stu_token')) { stuToast('请先以管理员身份登录', false); setTimeout(() => location.href = './login.html', 700); return false; }
   const res = await stuApi('/api/user/profile');
-  if (res.code !== 0 || res.data.user.role !== 'admin') { stuToast('无管理员权限', false); setTimeout(() => location.href = '/index.html', 700); return false; }
+  if (res.code !== 0 || res.data.user.role !== 'admin') { stuToast('无管理员权限', false); setTimeout(() => location.href = './index.html', 700); return false; }
   return true;
 }
 

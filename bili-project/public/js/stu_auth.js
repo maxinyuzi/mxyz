@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('stu_token', res.data.token);
     localStorage.setItem('stu_user', JSON.stringify(res.data.user));
     stuToast('登录成功，欢迎回来！');
-    setTimeout(() => location.href = '/index.html', 600);
+    setTimeout(() => location.href = './index.html', 600);
   };
 
   const regBtn = document.getElementById('stuRegBtn');
@@ -47,6 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('stu_token', login.data.token);
     localStorage.setItem('stu_user', JSON.stringify(login.data.user));
     stuToast('注册成功，已自动登录');
-    setTimeout(() => location.href = '/index.html', 600);
+    setTimeout(() => location.href = './index.html', 600);
   };
 });

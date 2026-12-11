@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   ];
   const grid = document.getElementById('stuServiceGrid');
   grid.innerHTML = services.map(([ic, name]) =>
-    `<a class="sitem"><svg class="icon"><use href="/assets/icons.svg#${ic}"></use></svg><span>${name}</span></a>`).join('');
+    `<a class="sitem"><svg class="icon"><use href="./public/assets/icons.svg#${ic}"></use></svg><span>${name}</span></a>`).join('');
   grid.querySelectorAll('.sitem').forEach(a => a.onclick = () => stuToast('演示功能，敬请期待'));
   document.getElementById('stuVipBtn').onclick = () => stuToast('演示功能，敬请期待');
   document.getElementById('stuPublishBtn').onclick = () => stuToast('演示功能，敬请期待');
@@ -18,18 +18,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!localStorage.getItem('stu_token')) {
     // 未登录：保留拦截（不展示任何用户数据），收藏区引导登录
     document.getElementById('stuFavGrid').innerHTML =
-      '<div class="stu-empty">登录后可查看收藏～ <a href="/login.html">去登录</a></div>';
-    nameBox.innerHTML = '<a href="/login.html">点击设定昵称 ›</a>';
+      '<div class="stu-empty">登录后可查看收藏～ <a href="./login.html">去登录</a></div>';
+    nameBox.innerHTML = '<a href="./login.html">点击设定昵称 ›</a>';
     return;
   }
   const res = await stuApi('/api/user/profile');
   if (res.code === 401) {
     localStorage.removeItem('stu_token'); localStorage.removeItem('stu_user');
-    location.href = '/login.html'; return;
+    location.href = './login.html'; return;
   }
   const { user, favorites } = res.data;
   nameBox.textContent = user.nickname;
-  document.getElementById('stuProfileAvatar').src = user.avatar || '/assets/avatar.svg';
+  document.getElementById('stuProfileAvatar').src = user.avatar || './public/assets/avatar.svg';
   document.getElementById('stuFollowN').textContent = favorites.length;
   document.getElementById('stuFavGrid').innerHTML = favorites.length
     ? favorites.map(stuCardHtml).join('')
@@ -38,6 +38,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   logout.style.display = 'block';
   logout.onclick = () => {
     localStorage.removeItem('stu_token'); localStorage.removeItem('stu_user');
-    stuToast('已退出登录'); setTimeout(() => location.href = '/index.html', 500);
+    stuToast('已退出登录'); setTimeout(() => location.href = './index.html', 500);
   };
 });

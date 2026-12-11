@@ -31,38 +31,38 @@ function stuBuildShell() {
   status.className = 'stu-statusbar';
   status.innerHTML = `<span>9:41</span><span class="stu-status-right">
     <span class="stu-signal"><i></i><i></i><i></i><i></i></span>
-    <svg class="icon" style="width:14px;height:14px"><use href="/assets/icons.svg#i-search"></use></svg>
+    <svg class="icon" style="width:14px;height:14px"><use href="./public/assets/icons.svg#i-search"></use></svg>
     <span class="stu-battery"><i></i></span><span>100</span></span>`;
   // 用 WiFi 弧线替换搜索图标
-  status.querySelector('.stu-status-right .icon use').setAttribute('href', '/assets/icons.svg#i-wifi');
+  status.querySelector('.stu-status-right .icon use').setAttribute('href', './public/assets/icons.svg#i-wifi');
   document.body.insertBefore(status, document.body.firstChild);
 
   const bar = document.createElement('header');
   bar.className = 'stu-appbar' + (cfg.logo ? ' stu-appbar--home' : '');
   let left = '';
-  if (cfg.back) left = `<a class="stu-appbar-back" href="javascript:history.length>1?history.back():location.href='/index.html'" aria-label="返回">‹</a>`;
-  else if (cfg.logo) left = `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的"><img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
+  if (cfg.back) left = `<a class="stu-appbar-back" href="javascript:history.length>1?history.back():location.href='./index.html'" aria-label="返回">‹</a>`;
+  else if (cfg.logo) left = `<a class="stu-appbar-icon" href="./profile.html" id="stuAppbarUser" aria-label="我的"><img class="stu-avatar" src="./public/assets/avatar.svg" alt="头像"></a>`;
   let center = '';
   if (cfg.search) {
     const kw = new URLSearchParams(location.search).get('kw') || '';
-    center = `<div class="stu-search"><svg class="icon"><use href="/assets/icons.svg#i-search"></use></svg><input id="stuSearchInput" placeholder="搜索视频、番剧、UP主或活动" value="${stuEscape(kw)}" aria-label="搜索"></div>`;
+    center = `<div class="stu-search"><svg class="icon"><use href="./public/assets/icons.svg#i-search"></use></svg><input id="stuSearchInput" placeholder="搜索视频、番剧、UP主或活动" value="${stuEscape(kw)}" aria-label="搜索"></div>`;
   } else if (!cfg.logo) center = `<span class="stu-appbar-title">${stuEscape(cfg.title)}</span>`;
   const right = cfg.logo
-    ? `<a class="stu-appbar-icon" style="position:relative" href="/list.html" aria-label="游戏"><svg class="icon"><use href="/assets/icons.svg#i-gamepad-l"></use></svg><i class="stu-badge"></i></a>
-       <a class="stu-appbar-icon" style="position:relative" href="/search.html" aria-label="消息"><svg class="icon"><use href="/assets/icons.svg#i-msg-l"></use></svg><i class="stu-badge"></i></a>`
-    : `<a class="stu-appbar-icon" href="/profile.html" id="stuAppbarUser" aria-label="我的">
-       <img class="stu-avatar" src="/assets/avatar.svg" alt="头像"></a>`;
+    ? `<a class="stu-appbar-icon" style="position:relative" href="./list.html" aria-label="游戏"><svg class="icon"><use href="./public/assets/icons.svg#i-gamepad-l"></use></svg><i class="stu-badge"></i></a>
+       <a class="stu-appbar-icon" style="position:relative" href="./search.html" aria-label="消息"><svg class="icon"><use href="./public/assets/icons.svg#i-msg-l"></use></svg><i class="stu-badge"></i></a>`
+    : `<a class="stu-appbar-icon" href="./profile.html" id="stuAppbarUser" aria-label="我的">
+       <img class="stu-avatar" src="./public/assets/avatar.svg" alt="头像"></a>`;
   bar.innerHTML = left + center + right;
   document.body.insertBefore(bar, status.nextSibling);
 
   const tabs = document.createElement('nav');
   tabs.className = 'stu-tabbar';
   tabs.innerHTML = `
-    <a href="/index.html" data-tab="home"><svg class="icon"><use href="/assets/icons.svg#i-home-l"></use></svg><span>首页</span></a>
-    <a href="/list.html" data-tab="dynamic"><svg class="icon"><use href="/assets/icons.svg#i-fan-l"></use></svg><span>关注</span></a>
-    <a href="/about.html" class="stu-tabbar-plus" data-tab="plus" aria-label="发布"><span class="stu-plus-circle">＋</span></a>
-    <a href="/search.html" data-tab="message"><svg class="icon"><use href="/assets/icons.svg#i-bag-l"></use></svg><span>会员购</span></a>
-    <a href="/profile.html" data-tab="mine"><svg class="icon"><use href="/assets/icons.svg#i-tv-l"></use></svg><span>我的</span></a>`;
+    <a href="./index.html" data-tab="home"><svg class="icon"><use href="./public/assets/icons.svg#i-home-l"></use></svg><span>首页</span></a>
+    <a href="./list.html" data-tab="dynamic"><svg class="icon"><use href="./public/assets/icons.svg#i-fan-l"></use></svg><span>关注</span></a>
+    <a href="./about.html" class="stu-tabbar-plus" data-tab="plus" aria-label="发布"><span class="stu-plus-circle">＋</span></a>
+    <a href="./search.html" data-tab="message"><svg class="icon"><use href="./public/assets/icons.svg#i-bag-l"></use></svg><span>会员购</span></a>
+    <a href="./profile.html" data-tab="mine"><svg class="icon"><use href="./public/assets/icons.svg#i-tv-l"></use></svg><span>我的</span></a>`;
   document.body.appendChild(tabs);
   tabs.querySelector(`[data-tab="${cfg.tab}"]`)?.classList.add('active');
 
@@ -70,7 +70,7 @@ function stuBuildShell() {
   const user = stuGetUser();
   if (user) {
     const img = document.getElementById('stuAppbarUser')?.querySelector('img');
-    if (img) img.src = user.avatar || '/assets/avatar.svg';
+    if (img) img.src = user.avatar || './public/assets/avatar.svg';
   }
 }
 
@@ -79,7 +79,7 @@ function stuBuildShell() {
 const STU_DEMO_VIDEOS = [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({
   id: i,
   title: ['【4K修复】仙逆第12集：王林踏入筑基期', '当古典乐遇上电子音乐：混音实验室 Vol.7', '10分钟看懂大模型是怎么"思考"的', '深夜食堂 EP.21：三分钟学会广式煲仔饭', '【黑神话】隐藏boss无伤速通全流程', '宅舞翻跳：恋爱循环 full ver.', '鬼灭之刃剧场版：无限城篇预告解析', '宇宙的尺度：从地球到可观测宇宙边界'][i - 1],
-  cover: `/assets/cover${i}.svg`, author: ['番剧搬运姬', '音乐实验室', '硬核科技君', '干饭小厨', '游戏速通王', '舞蹈区小仙女', '番剧解说员', '天文观察员'][i - 1],
+  cover: `./public/assets/cover${i}.svg`, author: ['番剧搬运姬', '音乐实验室', '硬核科技君', '干饭小厨', '游戏速通王', '舞蹈区小仙女', '番剧解说员', '天文观察员'][i - 1],
   views: 986421 * (9 - i), likes: 52100, duration: '24:15', created_at: '2026-12-04', category_name: ['番剧', '音乐', '知识', '美食', '游戏', '舞蹈', '番剧', '知识'][i - 1],
 }));
 
@@ -89,7 +89,7 @@ function stuDemoResponse(path) {
   if (p === '/api/video/detail')
     return { code: 0, data: STU_DEMO_VIDEOS[(Number(q.get('id')) || 1) % STU_DEMO_VIDEOS.length] };
   if (p === '/api/user/profile')
-    return { code: 0, data: { user: { nickname: '演示用户', username: 'demo', avatar: '/assets/avatar.svg', role: 'user' }, favorites: STU_DEMO_VIDEOS.slice(0, 4) } };
+    return { code: 0, data: { user: { nickname: '演示用户', username: 'demo', avatar: './public/assets/avatar.svg', role: 'user' }, favorites: STU_DEMO_VIDEOS.slice(0, 4) } };
   if (p.startsWith('/api/video/'))
     return { code: 0, data: { list: STU_DEMO_VIDEOS, total: STU_DEMO_VIDEOS.length, page: 1, size: 8 } };
   return { code: 0, data: {} };
@@ -126,9 +126,9 @@ function stuFormatNum(n) {
 }
 
 function stuCardHtml(v) {
-  return `<a class="stu-video-card" href="/detail.html?id=${v.id}">
+  return `<a class="stu-video-card" href="./detail.html?id=${v.id}">
     <div class="stu-cover"><img src="${stuEscape(v.cover)}" alt="封面" loading="lazy">
-      <span class="stu-cover-stats"><svg class="icon"><use href="/assets/icons.svg#i-play"></use></svg>${stuFormatNum(v.views)}<i class="stu-stat-gap"></i><svg class="icon"><use href="/assets/icons.svg#i-danmaku-l"></use></svg>${stuFormatNum(Math.round((v.views || 0) * 0.08))}</span>
+      <span class="stu-cover-stats"><svg class="icon"><use href="./public/assets/icons.svg#i-play"></use></svg>${stuFormatNum(v.views)}<i class="stu-stat-gap"></i><svg class="icon"><use href="./public/assets/icons.svg#i-danmaku-l"></use></svg>${stuFormatNum(Math.round((v.views || 0) * 0.08))}</span>
       <span class="stu-duration">${stuEscape(v.duration)}</span></div>
     <div class="stu-video-info"><div class="stu-video-title">${stuEscape(v.title)}</div>
       <div class="stu-video-meta"><span>${stuEscape(v.author)}</span></div>
@@ -144,7 +144,7 @@ function stuBindSearch() {
     const history = JSON.parse(localStorage.getItem('stu_search_history') || '[]');
     history.unshift(kw);
     localStorage.setItem('stu_search_history', JSON.stringify([...new Set(history)].slice(0, 8)));
-    location.href = `/search.html?kw=${encodeURIComponent(kw)}`;
+    location.href = `./search.html?kw=${encodeURIComponent(kw)}`;
   };
   btn?.addEventListener('click', go);
   input?.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
