@@ -13,7 +13,7 @@ const {
 } = require('./auth');
 const { stuLlmRecommend } = require('./llm');
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 214);
 const ROOT = path.join(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 
